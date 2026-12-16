@@ -1,0 +1,10 @@
+This site bundles the following open-source libraries inside
+lessons/ep01-bush-callouts/index.html:
+
+- React 18.3.1 and React DOM 18.3.1, (c) Meta Platforms, Inc. and affiliates, MIT License
+  https://github.com/facebook/react/blob/main/LICENSE
+- htm 3.1.1, (c) Jason Miller, Apache License 2.0
+  https://github.com/developit/htm/blob/master/LICENSE
+
+Fonts (Inter, Noto Sans Thai, Space Grotesk) load from Google Fonts under the
+SIL Open Font License. Without internet access the pages fall back to system fonts.
