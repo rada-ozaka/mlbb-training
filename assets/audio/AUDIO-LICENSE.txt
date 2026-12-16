@@ -1,0 +1,10 @@
+Audio files in this folder
+
+background.mp3 and effects/*.mp3 are original sounds synthesized from scratch
+(sine/triangle tones and filtered noise, generated with code) for the
+MLBB Tactical Training fan project. They contain no third-party samples or
+recordings. You may use, change and redistribute them freely, with no
+attribution required.
+
+ep01-narration.mp3 is NOT included yet. Record it from
+docs/ep01-narration-script.md and place it here with exactly that name.

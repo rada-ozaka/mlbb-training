@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" data-assets="../../assets/audio/">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -60,6 +60,11 @@ aside{border-left:1px solid var(--ln);padding:18px;overflow:auto;display:flex;fl
 .ib:hover{background:#18242E}
 .ib.off{opacity:.45}
 .ib svg{width:21px;height:21px}
+.vr{display:grid;grid-template-columns:84px 36px minmax(0,1fr) 42px;align-items:center;gap:6px;font:600 13.5px 'Noto Sans Thai',sans-serif}
+.vr small{grid-column:1/-1;margin-top:-6px;color:var(--sub);font-size:12px}
+.vr b{font:600 13px 'Space Grotesk',sans-serif;text-align:right}
+.vr input{accent-color:var(--our);width:100%}
+.ib.sm{width:36px;height:36px}
 .ib.pl{background:#fff;color:#0B1218;width:44px;height:44px;border-radius:50%}
 .tm{font:600 13px 'Space Grotesk',sans-serif;color:var(--sub);padding:0 8px;flex:none;white-space:nowrap}
 .sp{flex:1}
@@ -118,6 +123,7 @@ select{background:#141F28;border:1px solid #26343F;border-radius:9px;height:40px
 .opt.bad{border-color:#FF5A6A;background:#3D1820}
 .mt{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .mt button{min-height:48px;border:1px solid #273745;background:#121E27;border-radius:10px;cursor:pointer;font:600 13.5px/1.25 'Noto Sans Thai',sans-serif;color:var(--sub);padding:6px}
+.sfxb{min-height:38px;padding:4px 12px;font-size:13px;align-self:flex-start}.sfxb.off{opacity:.6}
 .mt button[aria-pressed=true]{border-color:var(--md);color:#fff;background:#18303B}
 .fb{font:700 16px 'Noto Sans Thai',sans-serif}
 .fb.ok{color:#7CF0A0}.fb.bad{color:#FF8A96}
@@ -887,22 +893,77 @@ const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}ca
 const prefersRM=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
 
 /* =========================================================
+   AUDIO ENGINE (V1.2)
+   narration: embedded MP3 (primary) → uploaded file → Web Speech (fallback)
+   music + sound effects: Web Audio buffers, created only after a user gesture
+   ========================================================= */
+const ASSETS=document.documentElement.getAttribute('data-assets')||'assets/audio/';
+const SFX=['scene','marker','tick','correct','wrong'];
+const AUD=(()=>{
+ const vol=Object.assign({n:1,m:.15,s:.4,nm:false,mm:false,sm:false},lsGet('mlbbEp01.audio')||{});
+ const st={narr:'loading',user:'none',music:'idle',sfx:'idle'};
+ let master=true,ctx=null,gM=null,gS=null,mBuf=null,mSrc=null,mOff=0,mT0=0,mWant=false,ver=0;const buf={};
+ const subs=new Set();const emit=()=>{ver++;subs.forEach(f=>f(ver))};
+ const mk=(src,key)=>{const a=new Audio();a.preload='auto';
+  a.addEventListener('loadedmetadata',()=>{st[key]='ok';emit()});
+  a.addEventListener('error',()=>{if(a.getAttribute('src')){st[key]='missing';emit()}});
+  if(src)a.src=src;return a};
+ const narr=mk(ASSETS+'ep01-narration.mp3','narr'),user=mk('','user');
+ const applyNarr=()=>[narr,user].forEach(a=>{a.muted=!master||vol.nm;try{a.volume=cl(vol.n,0,1)}catch(e){}});
+ const applyG=()=>{if(!ctx)return;gM.gain.value=(!master||vol.mm)?0:vol.m;gS.gain.value=(!master||vol.sm)?0:vol.s};
+ const fetchBuf=url=>fetch(url).then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(ab=>new Promise((res,rej)=>{const p=ctx.decodeAudioData(ab,res,rej);if(p&&p.then)p.then(res,rej)}));
+ const ensure=()=>{ /* call only from a user gesture */
+  if(ctx){if(ctx.state==='suspended')ctx.resume().catch(()=>{});return}
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC){st.music=st.sfx='unsupported';emit();return}
+  try{ctx=new AC()}catch(e){return}
+  gM=ctx.createGain();gS=ctx.createGain();gM.connect(ctx.destination);gS.connect(ctx.destination);applyG();
+  st.music=st.sfx='loading';emit();
+  fetchBuf(ASSETS+'background.mp3').then(b=>{mBuf=b;st.music='ok';emit();if(mWant)music(true)}).catch(()=>{st.music='missing';emit()});
+  Promise.all(SFX.map(n=>fetchBuf(ASSETS+'effects/'+n+'.mp3').then(b=>{buf[n]=b;return 1},()=>0))).then(r=>{const ok=r.reduce((a,b)=>a+b,0);st.sfx=ok===SFX.length?'ok':ok?'partial':'missing';emit()});
+ };
+ const music=on=>{mWant=on;if(!ctx||!mBuf)return;
+  if(on&&!mSrc){const s=ctx.createBufferSource();s.buffer=mBuf;s.loop=true;s.connect(gM);const o=mOff%mBuf.duration;s.start(0,o);mT0=ctx.currentTime-o;mSrc=s}
+  else if(!on&&mSrc){try{mSrc.stop()}catch(e){}mSrc.disconnect();mSrc=null;mOff=(ctx.currentTime-mT0)%mBuf.duration}};
+ const musicReset=()=>{const w=mWant;music(false);mOff=0;if(w)music(true)};
+ const sfx=n=>{if(!ctx||!buf[n]||!master||vol.sm||vol.s<=0)return;if(ctx.state==='suspended')ctx.resume().catch(()=>{});try{const s=ctx.createBufferSource();s.buffer=buf[n];s.connect(gS);s.start()}catch(e){}};
+ const setVol=(k,x)=>{vol[k]=x;lsSet('mlbbEp01.audio',vol);applyNarr();applyG();emit()};
+ const setMaster=on=>{master=on;applyNarr();applyG()};
+ const setUser=url=>{user.src=url;st.user='loading';user.load();emit()};
+ applyNarr();
+ return{narr,user,st,vol,ensure,music,musicReset,sfx,setVol,setMaster,setUser,applyNarr,subs};
+})();
+function useAud(){const [v,f]=useState(0);useEffect(()=>{AUD.subs.add(f);return()=>{AUD.subs.delete(f)}},[]);return v}
+/* marker-highlight moments, derived from the same frame() so sound follows the visuals */
+let HL=null;
+const hlEvents=()=>{if(HL)return HL;HL=[];const prev={};
+ for(let k=0;k<=DUR*20;k++){const t=k/20,F=frame(t);let hit=false;
+  for(const m of M){const a=F.m[m.id].a;if(a>=.5&&!(prev[m.id]>=.5))hit=true;prev[m.id]=a}
+  if(hit&&(!HL.length||t-HL[HL.length-1]>.2)&&!SCENES.some(s=>s.s>0&&Math.abs(s.s-t)<.4))HL.push(t)}
+ return HL};
+const VolRow=({k,mk,label,status})=>html`<div className="vr"><span>${label}</span>
+ <button className=${'ib sm'+(AUD.vol[mk]?' off':'')} aria-pressed=${!AUD.vol[mk]} title=${AUD.vol[mk]?'เปิดเสียง':'ปิดเสียง'} aria-label=${'ปิด/เปิด '+label} onClick=${()=>{AUD.ensure();AUD.setVol(mk,!AUD.vol[mk])}}><${Ic} n=${AUD.vol[mk]?'mute':'snd'}/></button>
+ <input type="range" min="0" max="100" step="5" value=${Math.round(AUD.vol[k]*100)} aria-label=${'ระดับเสียง '+label} onChange=${e=>AUD.setVol(k,e.target.value/100)}/>
+ <b>${Math.round(AUD.vol[k]*100)}%</b>${status?html`<small>${status}</small>`:null}</div>`;
+const ST_TH={idle:'โหลดเมื่อกดเล่นครั้งแรก',loading:'กำลังโหลด…',ok:'พร้อม',missing:'ไม่พบไฟล์',partial:'บางไฟล์หายไป',unsupported:'เบราว์เซอร์ไม่รองรับ',none:'ยังไม่ได้เลือกไฟล์'};
+const MODE_TH={narr:'ไฟล์เสียงพากย์ MP3 ของบทเรียน',user:'ไฟล์ที่คุณอัปโหลด',tts:'เสียงสังเคราะห์ของเบราว์เซอร์ (สำรอง)',none:'ไม่มีเสียงพากย์ — แสดงซับไทย'};
+
+/* =========================================================
    APP — centralized timeline controller (one rAF loop)
    ========================================================= */
 function App(){
  const [view,setView]=useState('video');
  const [t,setT]=useState(0);
  const [playing,setPlaying]=useState(false);
- const [set,setSet]=useState(()=>({subs:true,sound:true,voice:'tts',voiceURI:'',rm:prefersRM(),rate:1}));
+ const [set,setSet]=useState(()=>({subs:true,sound:true,voice:'auto',voiceURI:'',rm:prefersRM(),rate:1}));
  const [voices,setVoices]=useState([]);
  const [popOpen,setPopOpen]=useState(false);
  const [present,setPresent]=useState(false);
  const [mv,setMv]=useState(false);
  const [toast,setToast]=useState('');
  const [file,setFile]=useState(null);
+ useAud();
  const S=useRef(set);S.current=set;
  const E=useRef({t:0,playing:false,last:0,hold:0,spIdx:-1,u:null,shown:-1}).current;
- const audio=useRef(null);
  const rootRef=useRef(null);
  const [fitRef,sz]=useFit();
  const ms=sz.w&&sz.w<560?1.18:1;
@@ -910,16 +971,25 @@ function App(){
  const ttsOK=typeof speechSynthesis!=='undefined'&&typeof SpeechSynthesisUtterance!=='undefined';
  useEffect(()=>{if(!ttsOK)return;const load=()=>setVoices(speechSynthesis.getVoices().filter(v=>/^th/i.test(v.lang)));load();speechSynthesis.addEventListener?.('voiceschanged',load);return()=>speechSynthesis.removeEventListener?.('voiceschanged',load)},[]);
  const pickVoice=()=>{if(!ttsOK)return null;const th=speechSynthesis.getVoices().filter(v=>/^th/i.test(v.lang));return th.find(v=>v.voiceURI===S.current.voiceURI)||th.find(v=>/niwat|male|ชาย/i.test(v.name))||th[0]||null};
- const ttsActive=()=>ttsOK&&S.current.sound&&S.current.voice==='tts';
+ const thaiAvail=()=>{if(!ttsOK)return false;const all=speechSynthesis.getVoices();return all.length===0||all.some(v=>/^th/i.test(v.lang))};
+ const mode=()=>{const s=S.current;if(!s.sound||s.voice==='off')return'none';
+  if(s.voice==='file')return AUD.st.user==='ok'?'user':'none';
+  if(s.voice==='tts')return ttsOK?'tts':'none';
+  if(AUD.st.narr==='ok')return'narr';
+  return thaiAvail()?'tts':'none'};
+ const ttsActive=()=>mode()==='tts';
+ const curEl=()=>{const m=mode();return m==='narr'?AUD.narr:m==='user'?AUD.user:null};
  const stopSpeech=()=>{if(ttsOK)try{speechSynthesis.cancel()}catch(e){}E.u=null;E.spIdx=-1};
  const speak=i=>{
   if(!ttsActive())return;const c=CUES[i],v=pickVoice();
-  if(!v&&!S.current.forceTTS){E.spIdx=-1;return}
-  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(c.sp);u.lang='th-TH';if(v)u.voice=v;u.rate=cl(S.current.rate,.5,2);u.pitch=c.call?1.05:.92;
+  if(!v&&speechSynthesis.getVoices().length){E.spIdx=-1;return}
+  try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();speechSynthesis.resume();const u=new SpeechSynthesisUtterance(c.sp);u.lang='th-TH';if(v)u.voice=v;u.rate=cl(S.current.rate,.5,2);u.pitch=c.call?1.05:.92;
    u.onend=u.onerror=()=>{if(E.u===u)E.u=null};E.u=u;E.spIdx=i;E.hold=0;speechSynthesis.speak(u)}catch(e){}
  };
- const fileActive=()=>S.current.voice==='file'&&audio.current&&audio.current.src;
- const syncAudio=(play)=>{const a=audio.current;if(!a||!fileActive())return;a.muted=!S.current.sound;a.playbackRate=S.current.rate;try{a.currentTime=Math.min(E.t,a.duration||E.t)}catch(e){}if(play)a.play().catch(()=>{});else a.pause()};
+ const syncAudio=play=>{const el=curEl();[AUD.narr,AUD.user].forEach(a=>{if(a!==el&&!a.paused)a.pause()});if(!el)return;
+  AUD.applyNarr();el.playbackRate=S.current.rate;
+  if(el.duration&&E.t>=el.duration){el.pause();return}
+  try{el.currentTime=E.t}catch(e){}if(play)el.play().catch(()=>{});else el.pause()};
 
  /* the single animation loop */
  useEffect(()=>{
@@ -929,9 +999,11 @@ function App(){
     let nt=E.t+dt*S.current.rate;
     if(ttsActive()&&E.u&&E.spIdx>=0){const hp=CUES[E.spIdx].hp;if(nt>=hp&&E.hold<4){E.hold+=dt;nt=Math.max(E.t,hp-.001)}}
     if(ttsActive()){let k=-1;for(let i=0;i<CUES.length;i++)if(CUES[i].s>E.t&&CUES[i].s<=nt)k=i;if(k>=0)speak(k)}
+    for(const sc of SCENES)if(sc.s>0&&sc.s>E.t&&sc.s<=nt)AUD.sfx('scene');
+    for(const h of hlEvents())if(h>E.t&&h<=nt){AUD.sfx('marker');break}
     E.t=nt;
-    const a=audio.current;if(fileActive()&&a&&!a.paused&&Math.abs(a.currentTime-E.t)>.35&&E.t<(a.duration||1e9))a.currentTime=E.t;
-    if(E.t>=DUR){E.t=DUR;E.playing=false;setPlaying(false);stopSpeech();if(a)a.pause()}
+    const el=curEl();if(el&&!el.paused&&Math.abs(el.currentTime-E.t)>.35&&E.t<(el.duration||1e9))el.currentTime=E.t;
+    if(E.t>=DUR){E.t=DUR;E.playing=false;setPlaying(false);stopSpeech();AUD.narr.pause();AUD.user.pause();AUD.music(false)}
    }
    if(E.t!==E.shown){E.shown=E.t;setT(E.t)}
    id=requestAnimationFrame(loop);
@@ -941,27 +1013,30 @@ function App(){
  },[]);
 
  const play=()=>{
-  if(E.t>=DUR-.05)E.t=0;
-  if(ttsActive()){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}
-  E.playing=true;E.last=performance.now();setPlaying(true);syncAudio(true);
+  AUD.ensure();hlEvents();
+  if(E.t>=DUR-.05){E.t=0;AUD.musicReset()}
+  if(ttsActive()){try{speechSynthesis.resume();if(!speechSynthesis.speaking){const u=new SpeechSynthesisUtterance('');u.volume=0;speechSynthesis.speak(u)}}catch(e){}}
+  E.playing=true;E.last=performance.now();setPlaying(true);syncAudio(true);AUD.music(true);
   const ci=cueAt(E.t);if(ci>=0&&E.t-CUES[ci].s<.9)speak(ci);
+  if(!E.warned&&S.current.sound&&S.current.voice!=='off'&&mode()==='none'){E.warned=1;flash('ยังไม่มีไฟล์เสียงพากย์ในอุปกรณ์นี้ — เล่นพร้อมซับไทย (อัปโหลดไฟล์ได้ที่ ตั้งค่า)')}
  };
- const pause=()=>{E.playing=false;setPlaying(false);stopSpeech();syncAudio(false)};
+ const pause=()=>{E.playing=false;setPlaying(false);stopSpeech();syncAudio(false);AUD.music(false)};
  const toggle=()=>E.playing?pause():play();
  const seek=x=>{E.t=cl(x,0,DUR);E.hold=0;stopSpeech();if(E.playing){syncAudio(true);const ci=cueAt(E.t);if(ci>=0&&E.t-CUES[ci].s<.25)speak(ci)}else syncAudio(false);setT(E.t)};
- const restart=()=>{seek(0);play()};
- const goScene=i=>{i=cl(i,0,SCENES.length-1);seek(SCENES[i].s)};
+ const restart=()=>{seek(0);AUD.musicReset();play()};
+ const goScene=i=>{i=cl(i,0,SCENES.length-1);AUD.ensure();AUD.sfx('scene');seek(SCENES[i].s)};
  const si=sceneIdx(t);
  const prevScene=()=>goScene(t-SCENES[si].s>1.5?si:si-1);
  const nextScene=()=>goScene(si+1);
  const flash=m=>{setToast(m);clearTimeout(flash.h);flash.h=setTimeout(()=>setToast(''),2600)};
  const doFS=()=>{const el=rootRef.current;try{if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else{const r=(el.requestFullscreen||el.webkitRequestFullscreen);if(!r)throw 0;const p=r.call(el);if(p&&p.catch)p.catch(()=>flash('เบราว์เซอร์ไม่อนุญาตโหมดเต็มจอในกรอบนี้ ลองเปิดหน้านี้ในแท็บของตัวเอง'))}}catch(e){flash('เบราว์เซอร์ไม่อนุญาตโหมดเต็มจอในกรอบนี้')}};
  const upd=p=>setSet(s=>({...s,...p}));
- useEffect(()=>{ // settings side-effects
-  if(!set.sound||set.voice!=='tts')stopSpeech();
-  const a=audio.current;if(a){a.muted=!set.sound;a.playbackRate=set.rate;if(set.voice!=='file')a.pause();else if(E.playing)syncAudio(true)}
- },[set.sound,set.voice,set.rate]);
- const onFile=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const a=audio.current;if(file)URL.revokeObjectURL(file.url);const url=URL.createObjectURL(f);a.src=url;a.load();setFile({name:f.name,url});upd({voice:'file'});stopSpeech()};
+ useEffect(()=>{ // audio side-effects of settings and file status
+  AUD.setMaster(set.sound);
+  if(!ttsActive())stopSpeech();
+  syncAudio(E.playing);
+ },[set.sound,set.voice,set.rate,AUD.st.narr,AUD.st.user]);
+ const onFile=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(file)URL.revokeObjectURL(file.url);const url=URL.createObjectURL(f);AUD.setUser(url);setFile({name:f.name,url});upd({voice:'file'});stopSpeech()};
  const togglePresent=()=>{setPresent(p=>!p);setPopOpen(false)};
 
  useEffect(()=>{const k=e=>{
@@ -987,7 +1062,7 @@ function App(){
 
  return html`<div ref=${rootRef} className=${'app'+(present?' present':'')+(present&&mv?' mv':'')+(present&&!mv?' idle':'')}>
   <header>
-   <a className="home" href="../../" title="บทเรียนทั้งหมด" aria-label="บทเรียนทั้งหมด">‹</a><div className="brand">MLBB TACTICAL CALLOUT SYSTEM · EP.01<small>จำ 36 พุ่มด้วย 3 กฎง่าย ๆ · V1.1</small></div>
+   <a className="home" href="../../" title="บทเรียนทั้งหมด" aria-label="บทเรียนทั้งหมด">‹</a><div className="brand">MLBB TACTICAL CALLOUT SYSTEM · EP.01<small>จำ 36 พุ่มด้วย 3 กฎง่าย ๆ · V1.2</small></div>
    <div className="tabs" role="group" aria-label="โหมด"><button aria-pressed=${view==='video'} onClick=${()=>setView('video')}>วิดีโอ</button><button aria-pressed=${view==='train'} onClick=${goTrain}>ฝึกจำ</button></div>
   </header>
   ${view==='video'?html`
@@ -1029,12 +1104,20 @@ function App(){
   </div>`:html`<${Training} ms=${ms} rm=${set.rm}/>`}
   ${popOpen&&view==='video'?html`<div className="pop" role="dialog" aria-label="ตั้งค่า">
    <h3>เสียงพากย์</h3>
-   <label><input type="radio" name="v" checked=${set.voice==='tts'} onChange=${()=>upd({voice:'tts'})}/> เสียงสังเคราะห์ภาษาไทยของเบราว์เซอร์</label>
+   <div className="hint">ตอนนี้ใช้: <b style=${{color:'#fff'}}>${MODE_TH[mode()]}</b></div>
+   <label><input type="radio" name="v" checked=${set.voice==='auto'} onChange=${()=>upd({voice:'auto'})}/> อัตโนมัติ (แนะนำ)</label>
+   <div className="hint">ไฟล์ MP3 ของบทเรียน → เสียงสังเคราะห์ไทยของเบราว์เซอร์ → ซับไทยอย่างเดียว · ไฟล์ ep01-narration.mp3: ${AUD.st.narr==='ok'?'พร้อม ('+fmt(AUD.narr.duration)+')':AUD.st.narr==='missing'?'ยังไม่มีไฟล์':ST_TH[AUD.st.narr]}</div>
+   <label><input type="radio" name="v" checked=${set.voice==='tts'} onChange=${()=>upd({voice:'tts'})}/> เสียงสังเคราะห์ภาษาไทยของเบราว์เซอร์ (สำรอง)</label>
    ${set.voice==='tts'?html`<div className="hint">${!ttsOK?'เบราว์เซอร์นี้ไม่รองรับ Web Speech API — วิดีโอจะเล่นพร้อมซับไทย':voices.length?html`<select style=${{width:'100%',maxWidth:'none'}} value=${set.voiceURI||(thVoice&&thVoice.voiceURI)} onChange=${e=>upd({voiceURI:e.target.value})}>${voices.map(v=>html`<option key=${v.voiceURI} value=${v.voiceURI}>${v.name} (${v.lang})</option>`)}</select>`:'ไม่พบเสียงภาษาไทยในอุปกรณ์นี้ — วิดีโอจะเล่นต่อพร้อมซับไทย (ติดตั้งเสียงไทยในระบบปฏิบัติการเพื่อเปิดเสียงพากย์)'}</div>`:null}
    <label><input type="radio" name="v" checked=${set.voice==='file'} disabled=${!file} onChange=${()=>upd({voice:'file'})}/> ไฟล์เสียงพากย์ของฉัน ${file?html`<span className="hint">(${file.name})</span>`:null}</label>
    <label className="btn" style=${{justifyContent:'center'}}>เลือกไฟล์ MP3 / WAV<input type="file" accept="audio/mpeg,audio/mp3,audio/wav,audio/x-wav,.mp3,.wav" style=${{display:'none'}} onChange=${onFile}/></label>
    <div className="hint">ไฟล์จะเล่นจากเครื่องคุณเท่านั้น และซิงก์กับไทม์ไลน์ (วินาทีที่ 0 ของไฟล์ = เริ่มวิดีโอ)</div>
    <label><input type="radio" name="v" checked=${set.voice==='off'} onChange=${()=>upd({voice:'off'})}/> ไม่มีเสียงพากย์ (ซับอย่างเดียว)</label>
+   <h3>ระดับเสียง</h3>
+   <${VolRow} k="n" mk="nm" label="เสียงพากย์"/>
+   <${VolRow} k="m" mk="mm" label="เพลงประกอบ" status=${ST_TH[AUD.st.music]}/>
+   <${VolRow} k="s" mk="sm" label="เอฟเฟกต์" status=${ST_TH[AUD.st.sfx]}/>
+   <div className="hint">ปุ่มลำโพงที่แถบควบคุมปิด/เปิดเสียงทั้งหมด บน iPhone/iPad ระบบไม่ให้ปรับระดับเสียงพากย์จากหน้าเว็บ ใช้ปุ่มปิดเสียงหรือปุ่มเสียงของเครื่องแทน</div>
    <h3>การแสดงผล</h3>
    <label><input type="checkbox" checked=${set.rm} onChange=${e=>upd({rm:e.target.checked})}/> ลดการเคลื่อนไหว (Reduced motion)</label>
    <div className="hint">โหมดนำเสนอ (ปุ่มจอหรือกด P) ซ่อนแถบควบคุมทั้งหมดเพื่อบันทึกหน้าจอ กด P หรือ Esc เพื่อออก คลิกที่แผนที่เพื่อเล่น/หยุด</div>
@@ -1043,7 +1126,6 @@ function App(){
   </div>`:null}
   ${present?html`<button className="btn exitp" onClick=${togglePresent}>ออกจากโหมดนำเสนอ (Esc)</button>`:null}
   ${toast?html`<div className="toast" role="status">${toast}</div>`:null}
-  <audio ref=${audio} preload="auto"/>
  </div>`;
 }
 
@@ -1078,10 +1160,12 @@ function Training({ms}){
  };
  useEffect(()=>{if(mode!=='spd'){setSc({c:0,n:0,streak:0});newQ(mode)}},[mode]);
  const correct=q?(mode==='mir'?PARTNER[q.id]:q.id):null;
- const answer=x=>{if(ans||!q)return;const ok=x===correct;setAns({x,ok});setSc(s=>({c:s.c+(ok?1:0),n:s.n+1,streak:ok?s.streak+1:0}))};
+ const answer=x=>{if(ans||!q)return;const ok=x===correct;AUD.ensure();AUD.sfx(ok?'correct':'wrong');setAns({x,ok});setSc(s=>({c:s.c+(ok?1:0),n:s.n+1,streak:ok?s.streak+1:0}))};
  useEffect(()=>{if(!ans||mode==='spd')return;const h=setTimeout(()=>newQ(),ans.ok?1100:2200);return()=>clearTimeout(h)},[ans]);
 
- const tabs=html`<div className="mt" role="group" aria-label="โหมดฝึก">${MODES.map(([k,th,en])=>html`<button key=${k} aria-pressed=${mode===k} onClick=${()=>setMode(k)}>${th}<br/><small>${en}</small></button>`)}</div>`;
+ useAud();
+ const tabs=html`<div className="mt" role="group" aria-label="โหมดฝึก">${MODES.map(([k,th,en])=>html`<button key=${k} aria-pressed=${mode===k} onClick=${()=>{AUD.ensure();setMode(k)}}>${th}<br/><small>${en}</small></button>`)}</div>
+  <button className=${'btn sfxb'+(AUD.vol.sm?' off':'')} aria-pressed=${!AUD.vol.sm} onClick=${()=>{AUD.ensure();AUD.setVol('sm',!AUD.vol.sm)}}>เสียงเอฟเฟกต์: ${AUD.vol.sm?'ปิด':'เปิด'}</button>`;
  if(mode==='spd')return html`<${Speed} ms=${ms} tabs=${tabs}/>`;
 
  let F=trainF(),prompt=null,body=null,tap=null;
@@ -1129,14 +1213,14 @@ function Speed({ms,tabs}){
   const locs=shuffle(M.map(m=>m.id)).slice(0,10);
   const types=qt==='mix'?shuffle([...Array(5).fill('p2c'),...Array(5).fill('c2p')]):Array(10).fill(qt);
   const list=locs.map((id,k)=>({id,type:types[k],opts:types[k]==='p2c'?optsP2C(id):null}));
-  setQs(list);setI(0);setRes([]);setFb(null);setNewBest(false);setRem(1);R.current.q0=performance.now();setPh('run');
+  AUD.ensure();setQs(list);setI(0);setRes([]);setFb(null);setNewBest(false);setRem(1);R.current.q0=performance.now();R.current.sec=lim;setPh('run');
  };
  const answer=x=>{if(ph!=='run'||fb)return;const q=qs[i],tm=Math.min(lim,(performance.now()-R.current.q0)/1000),ok=x===q.id;
-  setRes(r=>[...r,{id:q.id,ok,tm:x==null?lim:tm,x}]);setFb({x,ok});R.current.fb0=performance.now()};
+  AUD.sfx(ok?'correct':'wrong');setRes(r=>[...r,{id:q.id,ok,tm:x==null?lim:tm,x}]);setFb({x,ok});R.current.fb0=performance.now()};
  /* one controlled rAF loop for the countdown */
  useEffect(()=>{if(ph!=='run')return;let id;const loop=now=>{
-   if(!fb){const e=(now-R.current.q0)/1000;setRem(Math.max(0,1-e/lim));if(e>=lim){answer(null);}}
-   else if(now-R.current.fb0>550){if(i>=9){setPh('done')}else{setI(i+1);setFb(null);setRem(1);R.current.q0=performance.now()}}
+   if(!fb){const e=(now-R.current.q0)/1000;setRem(Math.max(0,1-e/lim));const sl=Math.ceil(lim-e);if(sl<R.current.sec){R.current.sec=sl;if(sl>0)AUD.sfx('tick')}if(e>=lim){answer(null);}}
+   else if(now-R.current.fb0>550){if(i>=9){setPh('done')}else{setI(i+1);setFb(null);setRem(1);R.current.q0=performance.now();R.current.sec=lim}}
    id=requestAnimationFrame(loop)};id=requestAnimationFrame(loop);return()=>cancelAnimationFrame(id)},[ph,fb,i,lim]);
  const c=res.filter(r=>r.ok).length,acc=res.length?Math.round(c/res.length*100):0,avg=res.length?res.reduce((a,r)=>a+r.tm,0)/res.length:0;
  useEffect(()=>{if(ph!=='done')return;const cur={acc,avg:+avg.toFixed(2),c};const old=lsGet(pbKey);
@@ -1168,8 +1252,7 @@ function Speed({ms,tabs}){
   </aside></div>`;
 }
 
-window.__MLBB={M,CUES,SCENES,frame,VALID,PARTNER,toSay};
-/* exported for GitHub Pages: no Claude, no backend; stats in localStorage */
+window.__MLBB={M,CUES,SCENES,frame,VALID,PARTNER,toSay,AUD,hlEvents};
 ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
 }
 </script>
