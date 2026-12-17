@@ -1,5 +1,12 @@
 # Changelog — Radalibar · EP.01 Bush Callout System
 
+## V1.3.1 — Brand Refresh (2026-12-17)
+
+- Added the approved Rada Libar open-book/game-controller logo as transparent PNG, with a symbol-only web icon and a high-contrast favicon.
+- Replaced the old R badge on the hub, both lesson pages, shared footers, result cards and map PNG exports. Existing site name and game theme are unchanged.
+- Removed duplicate "By Rada_Ozaka" from page intro and Tactical Training Center labels. Kept "Designed & Developed by Rada_Ozaka" and existing copyright/contact details in the footer.
+- Lesson mechanics, maps, audio, statistics, saved browser data and URLs remain V1.3.
+
 ## V1.3 — Stability & User Experience Update (2026-12-17)
 
 **Naming**

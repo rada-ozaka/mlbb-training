@@ -1,8 +1,8 @@
 # Radalibar — TACTICAL TRAINING CENTER
 
-**By Rada_Ozaka** · *Don't just play. Train to compete.*
+*Don't just play. Train to compete.*
 
-Version **V1.3** · Developer: Rada_Ozaka · Contact: rada.ozaka@gmail.com
+Version **V1.3.1** (branding update; lesson engine V1.3) · Developer: Rada_Ozaka · Contact: rada.ozaka@gmail.com
 
 Independent fan-made educational project. Not affiliated with or endorsed by Moonton, Mobile Legends: Bang Bang, or MPL.
 The callout system in these lessons is a custom team system, not an official standard.
@@ -18,6 +18,9 @@ Live site (URL unchanged): **https://rada-ozaka.github.io/mlbb-training/**
 index.html                               Lesson hub (the home page)
 lessons/ep01-bush-callouts/index.html    EP.01 Bush Callout System (V1.3): Video, Study Map, Training, Statistics
 lessons/ep02-flicker-tracking/index.html EP.02 Flicker Tracking (placeholder)
+assets/brand/rada-libar-logo.png         Approved transparent full logo
+assets/brand/rada-libar-icon.png         Transparent symbol-only logo
+assets/brand/favicon.png                 Browser tab icon
 assets/audio/background.mp3              Original background music loop (32 s)
 assets/audio/effects/*.mp3               Original sound effects: scene, marker, tick, correct, wrong
 assets/audio/ep01-narration.mp3          NOT INCLUDED: Thai narration, add it after recording
@@ -28,7 +31,7 @@ docs/ep01-narration-audacity-labels.txt  Same lines as Audacity labels (for plac
 .nojekyll                                Tells GitHub Pages to serve files as they are
 THIRD_PARTY_NOTICES.txt                  Licenses of the bundled libraries
 README.md                                This file
-CHANGELOG.md                             Version history V1.0 → V1.3
+CHANGELOG.md                             Version history V1.0 → V1.3.1
 ```
 
 - No build step. These are the final production files.
@@ -40,7 +43,7 @@ CHANGELOG.md                             Version history V1.0 → V1.3
 
 ## Deploy to GitHub Pages (step by step, no command line needed)
 
-1. **Unzip** `radalibar-training-v1.3.zip` on your computer. Open the unzipped folder. You should see `index.html`, the `lessons` folder, `README.md` and `THIRD_PARTY_NOTICES.txt`.
+1. **Unzip** `radalibar-training-v1.3.1.zip` on your computer. Open the unzipped folder. You should see `index.html`, the `lessons` folder, `README.md` and `THIRD_PARTY_NOTICES.txt`.
 2. **Sign in** at https://github.com as `rada-ozaka`.
 3. **Create the repository** (skip if it already exists): click **+** (top right) → **New repository**.
    - Repository name: `mlbb-training`
@@ -72,6 +75,17 @@ Then do step 5.
 ### Updating later
 
 Upload the changed file again with **Add file → Upload files** (same name, same folder) and commit. The site refreshes within a minute or two. If you still see the old version, hard-refresh (Ctrl+F5, or Cmd+Shift+R on Mac).
+
+## V1.3.1 update: branding only (existing repository)
+
+Keep the existing GitHub Pages URL and repository. Upload (with their folder paths) only these files from the new ZIP:
+- Replace `index.html`
+- Replace `lessons/ep01-bush-callouts/index.html`
+- Replace `lessons/ep02-flicker-tracking/index.html`
+- Add the new `assets/brand/` folder with its three PNGs
+- Replace `README.md` and `CHANGELOG.md` (optional documentation).
+
+Do not delete other files or audio already uploaded to the live repository. In particular, retain `assets/audio/ep01-narration.mp3` if you have added it. A new repository or new GitHub Pages setup is not needed. Commit, wait for Pages deployment, then refresh and check the three pages.
 
 ## V1.3 update: files to add, replace or keep in your existing repository
 
