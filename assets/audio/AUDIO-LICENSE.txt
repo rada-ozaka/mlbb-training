@@ -2,7 +2,7 @@ Audio files in this folder
 
 background.mp3 and effects/*.mp3 are original sounds synthesized from scratch
 (sine/triangle tones and filtered noise, generated with code) for the
-MLBB Tactical Training fan project. They contain no third-party samples or
+Radalibar fan project (by Rada_Ozaka). They contain no third-party samples or
 recordings. You may use, change and redistribute them freely, with no
 attribution required.
 

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MLBB Tactical Callout System — EP01</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23172E2C%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%279%27 fill=%27%2316365A%27 stroke=%27%2382C3FF%27 stroke-width=%273%27/%3E%3C/svg%3E">
+<title>Radalibar — EP.01 Bush Callout System</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1218'/%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='none' stroke='%2382C3FF' stroke-width='4'/%3E%3Cpath d='M21 48V16h13a9 9 0 0 1 0 18H21m12 0l11 14' fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Thai:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -12,24 +12,26 @@
 :root{--bg:#0B1218;--map:#172E2C;--river:#226C7E;--ter:#617477;--our:#82C3FF;--en:#FF9696;--lf:#A5EC99;--rt:#FFDB7B;--md:#B1E9FF;--ink:#fff;--sub:#A1AFBD;--ln:#1C2833;--pn:#0E1820;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,'Noto Sans Thai',system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,'Noto Sans Thai',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 button,select,input{font:inherit;color:inherit}
 .boot{display:grid;place-items:center;height:100vh;color:var(--sub);font-family:'Noto Sans Thai',sans-serif}
 .app{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
-header{display:flex;align-items:center;gap:12px;padding:8px 16px;border-bottom:1px solid var(--ln)}
+header{display:flex;align-items:center;gap:10px;padding:8px 16px;border-bottom:1px solid var(--ln);flex-wrap:wrap}
 .home{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:#101B23;color:var(--sub);text-decoration:none;font:700 22px/1 Inter,sans-serif}.home:hover{color:#fff}
 .brand{font:700 15px/1.2 'Space Grotesk',Inter,sans-serif}
 .brand small{display:block;color:var(--sub);font:500 12px 'Noto Sans Thai',sans-serif}
 .tabs{margin-left:auto;display:flex;background:#101B23;border-radius:11px;padding:3px;flex:none}
-.tabs button{border:0;background:none;padding:6px 14px;border-radius:8px;cursor:pointer;color:var(--sub);font:600 14px 'Noto Sans Thai',sans-serif;min-height:38px}
+.tabs button{border:0;background:none;padding:4px 14px;border-radius:8px;cursor:pointer;color:var(--sub);font:600 14px/1.2 'Noto Sans Thai',sans-serif;min-height:42px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.tabs button small{font:600 10px 'Space Grotesk',sans-serif;letter-spacing:.04em;opacity:.75;text-transform:uppercase}
 .tabs button[aria-pressed=true]{background:#1F2F3C;color:#fff}
 .main{display:grid;grid-template-columns:minmax(0,1fr) 320px;min-height:0}
 .stage{display:flex;flex-direction:column;min-height:0;padding:10px 10px 0}
-.wrap{flex:1;min-height:0;display:grid;place-items:center}
-.box{position:relative}
+.wrap{flex:1;min-height:0;display:grid;place-items:center;container-type:size;overflow:hidden}
+.box{position:relative;width:min(100cqw,calc(100cqh * 1260 / 1130));aspect-ratio:1260/1130;container-type:inline-size;font-size:14px}
+.box.nocq{width:100%;max-height:100%;aspect-ratio:1260/1130}
 .box>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .tp{cursor:pointer}
-.ov{position:absolute;inset:0;pointer-events:none;font-size:max(9px,calc(var(--u)*1.55))}
+.ov{position:absolute;inset:0;pointer-events:none;font-size:inherit;font-size:max(9px,1.55cqw)}
 .subs{height:72px;display:grid;place-items:center;text-align:center;padding:4px 10px;flex:none}
 .sub{font:600 clamp(16px,2vw,23px)/1.35 'Noto Sans Thai',sans-serif;background:rgba(4,9,13,.75);padding:6px 16px;border-radius:10px;max-width:880px;transition:opacity .2s}
 .sub.call{color:var(--rt)}
@@ -124,6 +126,12 @@ select{background:#141F28;border:1px solid #26343F;border-radius:9px;height:40px
 .mt{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .mt button{min-height:48px;border:1px solid #273745;background:#121E27;border-radius:10px;cursor:pointer;font:600 13.5px/1.25 'Noto Sans Thai',sans-serif;color:var(--sub);padding:6px}
 .sfxb{min-height:38px;padding:4px 12px;font-size:13px;align-self:flex-start}.sfxb.off{opacity:.6}
+.mt button small{display:block;font:500 11px 'Space Grotesk',sans-serif;opacity:.8}
+.poster{position:absolute;inset:0;border:0;background:radial-gradient(circle,rgba(7,12,17,.35),rgba(7,12,17,.75));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5em;cursor:pointer;color:#fff;font-size:inherit}
+.poster .pp{width:4.6em;height:4.6em;border-radius:50%;background:#fff;color:#0B1218;display:grid;place-items:center}
+.poster .pp svg{width:45%;height:45%;margin-left:8%}
+.poster b{font:700 2.1em 'Space Grotesk',sans-serif}
+.poster small{font:600 1.3em 'Noto Sans Thai',sans-serif;color:#D8E2EA}
 .mt button[aria-pressed=true]{border-color:var(--md);color:#fff;background:#18303B}
 .fb{font:700 16px 'Noto Sans Thai',sans-serif}
 .fb.ok{color:#7CF0A0}.fb.bad{color:#FF8A96}
@@ -145,9 +153,109 @@ select{background:#141F28;border:1px solid #26343F;border-radius:9px;height:40px
 .cring{transform-box:fill-box;transform-origin:center;animation:cr 1.3s ease-out infinite}
 @keyframes cr{from{transform:scale(1);opacity:.8}to{transform:scale(1.7);opacity:0}}
 @media (prefers-reduced-motion:reduce){.cring{animation:none;opacity:.6}}
+
+/* ===== V1.3: brand, footer, stability UI ===== */
+.logo{width:34px;height:34px;flex:none;border-radius:9px;background:var(--our);color:#0B1218;display:grid;place-items:center;font:700 21px/1 'Space Grotesk',Inter,sans-serif}
+.logo.sm{width:24px;height:24px;border-radius:6px;font-size:15px}
+.brand small{letter-spacing:.02em}
+.foot{border-top:1px solid var(--ln);background:#0A1016;padding:14px 16px 18px;display:flex;flex-direction:column;gap:5px;font:400 12.5px/1.55 Inter,'Noto Sans Thai',sans-serif;color:#8796A4;text-align:center;align-items:center}
+.foot .fb1{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:center;color:var(--sub)}
+.foot .fb1 b{color:#fff;font:700 14px 'Space Grotesk',sans-serif}
+.foot .fb1 i{color:var(--md);font-style:normal;font-weight:600}
+.foot a{color:var(--md)}
+.crash{margin:24px auto;max-width:560px;padding:20px;border:1px solid #5A2A33;background:#1A1014;border-radius:14px;display:flex;flex-direction:column;gap:10px;align-self:start}
+.crash code{font-size:12px;color:#FF9AA5;word-break:break-word}
+.row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.modal{position:fixed;inset:0;background:rgba(3,6,9,.78);z-index:40;display:grid;place-items:center;padding:16px}
+.mbox{background:#111C25;border:1px solid #273745;border-radius:14px;padding:16px;max-width:min(560px,100%);max-height:92vh;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.mbox h3{margin:0;font:700 16px 'Noto Sans Thai',sans-serif}
+.mbox img{width:100%;height:auto;border-radius:8px;background:#0B1218}
+a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.sm{min-height:38px;padding:6px 11px;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.btn.sm svg{width:17px;height:17px}
+.btn.on{border-color:var(--md);color:#fff;background:#18303B}
+.btn.danger{background:#5A1A24;border-color:#FF5A6A;color:#fff}
+/* training / study layout */
+.tcol{display:flex;flex-direction:column;min-height:0;padding:10px;gap:8px}
+.tcol:fullscreen{background:var(--bg)}
+.tside{gap:12px}
+.qhead{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;font:700 13px 'Space Grotesk','Noto Sans Thai',sans-serif;color:var(--sub);min-height:38px}
+.qhead span:first-child{color:#fff;background:#18242E;border-radius:8px;padding:4px 10px}
+.qbox{min-height:40px;display:flex;flex-direction:column;justify-content:center}
+.qbox .tq{font-size:21px}
+.tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.zl{font:600 13px 'Space Grotesk',sans-serif;color:var(--sub);min-width:46px;text-align:center}
+.smap .box{touch-action:none;cursor:grab}
+.smap .box:active{cursor:grabbing}
+.hint2{text-align:center;font-size:12.5px}
+.tapn{font-size:14px}
+.zf{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.zf button{border:1.5px solid #273745;background:#121E27;border-radius:10px;min-height:46px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+.zf button b{font:700 15px 'Space Grotesk',sans-serif;color:var(--c)}
+.zf button small{font:600 11px 'Space Grotesk',sans-serif;color:var(--sub)}
+.zf button[aria-pressed=true]{border-color:var(--c);background:#18262F}
+.blist{display:flex;flex-direction:column;gap:4px}
+.brow{display:grid;grid-template-columns:62px 1fr auto;gap:8px;align-items:center;font:500 13.5px/1.35 'Noto Sans Thai',sans-serif;padding:4px 0;border-bottom:1px solid #16222B}
+.brow .chip{justify-self:start}
+.brow small{color:var(--sub);font:600 12px 'Space Grotesk','Noto Sans Thai',sans-serif}
+.fb{min-height:26px}
+/* result card */
+.rcard{background:linear-gradient(160deg,#13222D,#0E1820);border:1px solid #2A3B48;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.rc-top{display:flex;align-items:center;gap:8px}
+.rc-top b{font:700 15px 'Space Grotesk',sans-serif;display:block}
+.rc-top small{font:600 10.5px 'Space Grotesk',sans-serif;color:var(--sub);letter-spacing:.05em}
+.pbtag{margin-left:auto;background:var(--rt);color:#0B1218;border-radius:999px;padding:3px 10px;font:700 12.5px 'Noto Sans Thai',sans-serif}
+.pbtag.sm{margin-left:4px;padding:1px 7px;font:700 10.5px 'Space Grotesk',sans-serif}
+.rc-ep{font:700 13px 'Space Grotesk',sans-serif;color:var(--md)}
+.rc-score{font:700 56px/1 'Space Grotesk',sans-serif}
+.rc-score span{font-size:24px;color:var(--sub)}
+.rc-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.rc-grid div{background:#0F1A22;border-radius:9px;padding:6px 9px}
+.rc-grid small{display:block;font:500 11.5px 'Noto Sans Thai',sans-serif;color:var(--sub)}
+.rc-grid b{font:700 15px 'Space Grotesk','Noto Sans Thai',sans-serif}
+.rc-url{font:600 12px 'Space Grotesk',sans-serif;color:var(--sub)}
+.rc-act{display:flex;gap:6px;flex-wrap:wrap}
+/* statistics page */
+.statspage{overflow:auto;min-height:0}
+.sp-in{max-width:980px;margin:0 auto;padding:18px 16px 28px;display:flex;flex-direction:column;gap:12px}
+.sp-in h3{margin:10px 0 0;font:700 16px 'Noto Sans Thai',sans-serif}
+.sp-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tiles div{background:#121E27;border:1px solid #23323E;border-radius:12px;padding:10px 12px}
+.tiles small{display:block;color:var(--sub);font:500 12.5px 'Noto Sans Thai',sans-serif}
+.tiles b{font:700 24px 'Space Grotesk',sans-serif}
+.tiles .wide{grid-column:1/-1;border-left:3px solid var(--rt)}
+.tiles .wide span{display:block;color:var(--sub);font:500 13px 'Noto Sans Thai',sans-serif}
+.scroll{overflow-x:auto}
+.pbt,.sess{width:100%;border-collapse:collapse;font:500 13px 'Noto Sans Thai','Space Grotesk',sans-serif}
+.pbt th,.pbt td,.sess th,.sess td{border-bottom:1px solid #1D2A34;padding:8px;text-align:left;vertical-align:top}
+.pbt thead th,.sess thead th{color:var(--sub);font-weight:600;font-size:12.5px}
+.pbt tbody th small{display:block;color:var(--sub);font:500 11px 'Space Grotesk',sans-serif}
+.pbt td b{display:block;font:700 18px 'Space Grotesk',sans-serif}
+.pbt td span,.pbt td small{display:block;color:var(--sub);font-size:12px}
+.na{color:#4E5E6B}
+.bym{display:flex;flex-direction:column;gap:8px}
+.bm{display:grid;grid-template-columns:150px minmax(0,1fr) 48px 80px;gap:10px;align-items:center;font:600 13.5px 'Noto Sans Thai',sans-serif}
+.bm span small{display:block;color:var(--sub);font:500 11px 'Space Grotesk',sans-serif}
+.bm .bar{height:8px;background:#24333E;border-radius:4px;overflow:hidden}
+.bm .bar div{height:100%;background:var(--our)}
+.bm b{font:700 15px 'Space Grotesk',sans-serif;text-align:right}
+.bm>small{color:var(--sub);font:500 12px 'Noto Sans Thai',sans-serif}
+.confirm{border:1px solid #FF5A6A;background:#1E1116;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;font:600 14px 'Noto Sans Thai',sans-serif}
 @media (max-width:860px){
  body{overflow:auto}
- .app{height:auto;min-height:100vh;min-height:100dvh;grid-template-rows:auto auto auto;align-content:start}
+ .app{height:auto;min-height:0;grid-template-rows:auto auto auto;align-content:start}
+ .tabs{order:3;width:100%;margin-left:0}
+ .tabs button{flex:1;padding:4px 6px}
+ .tcol{padding:8px 6px;gap:6px}
+ .tcol .wrap{flex:none;height:min(calc((100vw - 12px) * 0.8968),46vh)}
+ .train.running .tcol .wrap{height:min(calc((100vw - 12px) * 0.8968),40vh)}
+ .tcol:fullscreen .wrap{flex:1;height:auto}
+ .tside{padding:12px}
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bm{grid-template-columns:110px minmax(0,1fr) 42px}
+ .bm>small{display:none}
+ .qbox .tq{font-size:19px}
  .main,.train{grid-template-columns:minmax(0,1fr)}
  .main aside{display:none}
  .stage{padding:6px 4px 0}
@@ -163,7 +271,7 @@ select{background:#141F28;border:1px solid #26343F;border-radius:9px;height:40px
 </style>
 </head>
 <body>
-<div id="root"><div class="boot">กำลังโหลด MLBB Tactical Callout System…</div></div>
+<div id="root"><div class="boot">กำลังโหลด Radalibar · Tactical Training Center…</div></div>
 <script>
 /**
  * @license React
@@ -503,10 +611,10 @@ const ZONE={
  RM:{en:'RIGHT MID',th:'กลางขวา',s:'#B1E9FF',f:'#0F3142'}
 };
 const M=[];
-for(const z in RAW)RAW[z].forEach(([x,y],i)=>M.push({id:z+(i+1),z,n:i+1,x,y,r:z.length>1?31:29}));
+for(const z in RAW)RAW[z].forEach(([x,y],i)=>M.push({id:(z==='LM'||z==='RM')&&i===0?z:z+(i+1),z,n:i+1,x,y,r:z.length>1?31:29}));
 const MI=Object.fromEntries(M.map(m=>[m.id,m]));
 const ids=z=>M.filter(m=>m.z===z).map(m=>m.id);
-const PAIRS=[...[1,2,3,4,5,6].map(n=>['A'+n,'D'+n]),...[1,2,3,4,5].map(n=>['B'+n,'C'+n]),['LM1','RM1'],['LM2','RM2']];
+const PAIRS=[...[1,2,3,4,5,6].map(n=>['A'+n,'D'+n]),...[1,2,3,4,5].map(n=>['B'+n,'C'+n]),['LM','RM'],['LM2','RM2']];
 const PARTNER={};PAIRS.forEach(([a,b])=>{PARTNER[a]=b;PARTNER[b]=a});
 const JUNG=[...ids('A'),...ids('B'),...ids('C'),...ids('D')];
 const MID=[...ids('LM'),...ids('RM')];
@@ -518,7 +626,7 @@ const ZPOLY={
  C:[[238,214],[381,207],[779,204],[864,303],[748,408],[598,442],[490,394],[381,292],[255,303]],
  D:[[755,510],[945,350],[1081,425],[1102,755],[966,813],[796,687],[762,544]]
 };
-const ZLAB={A:[300,600],B:[700,880],C:[600,300],D:[930,610]};
+const ZLAB={A:[300,560],B:[565,800],C:[485,325],D:[940,590]};
 /* rocks traced from the master image (image px, scaled by 0.68 into the 1260×1130 viewBox) */
 const ROCKS=["395,300 470,280 570,262 590,310 520,350 510,400 450,380 400,350","680,275 810,295 810,325 685,330","640,360 700,375 760,380 785,410 750,480 640,440","920,295 1060,275 1075,350 960,355 945,440 1050,470 1050,500 950,515 870,520 850,540 820,515 880,420 920,380","1100,410 1145,330 1175,420 1110,425","1220,285 1280,330 1335,450 1300,455 1240,360","1170,450 1230,490 1235,530 1170,560 1140,540 1150,500","910,590 975,575 1100,580 1100,630 1020,685 915,655","245,600 250,500 280,455 320,540 390,525 395,600","490,520 530,470 600,460 650,500 655,575 600,530 560,525 540,560 560,610 590,620 560,625 510,610 490,570","410,680 440,650 470,690 560,710 570,740 500,735 430,710","245,700 330,660 345,690 315,730 310,765 330,800 250,860 245,800","795,660 860,700 915,740 925,785 890,790 820,720","670,760 760,810 800,850 800,890 710,830 665,790","395,840 430,790 500,795 565,835 570,880 530,880 480,860 450,870 470,960 420,930 395,880","600,935 660,890 710,885 718,950 640,1010 600,1010","245,920 280,915 335,1010 350,1095 250,1065","440,1060 490,1020 555,1045 550,1080 480,1140 440,1120","220,1140 250,1125 320,1130 400,1200 405,1230 330,1215 225,1165","1420,515 1520,515 1530,540 1605,585 1600,615 1530,610 1440,560","1265,665 1310,585 1350,590 1390,665 1360,700 1290,700","1490,640 1560,670 1590,730 1590,790 1560,805 1480,740","1105,800 1150,760 1210,705 1230,740 1230,810 1150,855 1110,840","1385,760 1430,800 1435,880 1400,930 1340,935 1270,895 1270,860 1340,870 1395,830 1370,790","1580,870 1590,960 1590,1045 1490,1075 1490,1040 1535,1000 1500,960 1500,915","1030,860 1060,845 1120,905 1160,960 1165,990 1120,970 1040,880","900,960 930,950 1000,1010 1040,1060 1040,1085 1000,1075 915,990","1345,1000 1390,995 1420,1050 1410,1090 1370,1080","1440,1140 1520,1130 1580,1150 1600,1210 1590,1280 1560,1270 1530,1200 1490,1190 1440,1195","720,1140 810,1040 870,1035 910,1105 760,1165","580,1260 640,1175 680,1190 670,1280 600,1280","790,1250 850,1220 940,1215 1000,1170 1010,1220 960,1300 905,1295 860,1270 800,1270","485,1300 510,1300 560,1370 590,1470 560,1480 500,1380","640,1310 670,1300 710,1350 710,1390 680,1395 650,1360","735,1430 775,1370 830,1390 920,1410 920,1450 760,1460","1045,1340 1080,1270 1130,1265 1185,1290 1200,1330 1130,1330 1085,1365 1045,1365","1020,1420 1150,1415 1155,1460 1025,1460","1250,1430 1270,1410 1340,1400 1330,1340 1400,1360 1445,1400 1440,1440 1400,1465 1260,1470","1235,1110 1290,1100 1330,1140 1340,1210 1310,1250 1250,1255 1180,1225 1170,1180 1210,1200 1260,1200 1290,1170 1280,1135 1235,1125"];
 
@@ -529,6 +637,9 @@ function validate(){
  for(const z in want)if((RAW[z]||[]).length!==want[z])e.push(z+' count');
  M.forEach(m=>{if(!(m.x>0&&m.x<W&&m.y>0&&m.y<H))e.push(m.id+' outside map')});
  PAIRS.forEach(([a,b])=>{if(!MI[a]||!MI[b])e.push('pair '+a+'-'+b)});
+ ['LM','LM2','RM','RM2'].forEach(id=>{if(!MI[id])e.push('missing '+id)});
+ if(PARTNER.LM!=='RM'||PARTNER.LM2!=='RM2')e.push('mid mirror pairs');
+ if(M.some(m=>/^(LM|RM)1$/.test(m.id)))e.push('legacy LM1/RM1 id');
  return e;
 }
 const VALID=validate();
@@ -582,12 +693,12 @@ const CUES=[
  [86.0,'ตำแหน่งคู่กัน เลขเดิม เปลี่ยนแค่ตัวอักษร'],
  [87.3,'กฎข้อสุดท้าย กลางแม่น้ำ'],
  [89.6,'LM คือกลางซ้าย RM คือกลางขวา'],
- [92.6,'พุ่มที่ติดเลนกลางคือหมายเลขหนึ่ง'],
- [95.6,'พุ่มถัดออกไปคือหมายเลขสอง'],
+ [92.6,'พุ่มที่ติดเลนกลางคือ LM กับ RM'],
+ [95.6,'พุ่มถัดออกไปคือ LM2 กับ RM2'],
  [98.4,'แค่นี้เลยครับ'],
- [100.2,'“สองตัว RM1”',{call:1}],
+ [100.2,'“สองตัว RM”',{call:1}],
  [101.9,'“Jungle A2”',{call:1}],
- [103.6,'“Mage LM1 ไป LM2”',{call:1}],
+ [103.6,'“Mage LM ไป LM2”',{call:1}],
  [106.2,'เวลาคอลทีม เราแค่บอกว่าใคร อยู่ที่ไหน และกำลังทำอะไร'],
  [109.0,'พูดให้สั้น เพื่อให้เพื่อนมีเวลาตัดสินใจ'],
  [111.2,'วันนี้คุณยังไม่จำเป็นต้องจำได้ทั้งหมด'],
@@ -718,23 +829,23 @@ function frame(t){
   const lo=Math.min(rp(t,89.6,90),1-rp(t,99.4,99.9)),ro=Math.min(rp(t,90.4,90.8),1-rp(t,99.4,99.9));
   if(lo>0)F.ov.push({k:'ctag',pos:'tl',tx:'LM = LEFT MID',sub:'กลางซ้าย',c:ZONE.LM.s,o:lo});
   if(ro>0)F.ov.push({k:'ctag',pos:'br',tx:'RM = RIGHT MID',sub:'กลางขวา',c:ZONE.RM.s,o:ro});
-  ['LM1','RM1'].forEach(id=>{act(id,92.8);seg(proj(MI[id]),P(id),92.6,93.3,ZONE.LM.s)});
-  [['LM1','LM2'],['RM1','RM2']].forEach(([a,b])=>{act(b,95.8);seg(P(a),P(b),95.6,96.3,ZONE.LM.s)});
+  ['LM','RM'].forEach(id=>{act(id,92.8);seg(proj(MI[id]),P(id),92.6,93.3,ZONE.LM.s)});
+  [['LM','LM2'],['RM','RM2']].forEach(([a,b])=>{act(b,95.8);seg(P(a),P(b),95.6,96.3,ZONE.LM.s)});
   F.ov.push({k:'none'});
  }
  else if(si===6){
   S(M.map(m=>m.id),.3);
   const call=(tx,s,e)=>{const o=Math.min(rp(t,s,s+.2),1-rp(t,e,e+.2));if(o>0)F.ov.push({k:'comm',pos:'tc',o,items:[{who:'TEAM CALL',tx,o:1,call:1}]})};
-  call('สองตัว RM1',100.2,101.8);call('Jungle A2',101.9,103.4);call('Mage LM1 ไป LM2',103.6,111);
-  act('RM1',100.3,101.9);act('A2',102,103.5);act('LM1',103.8,105.8);act('LM1',105.8,111,.5);act('LM2',105.9,111);
-  const r1=MI.RM1,o1=win(t,100.4,102,.2);
+  call('สองตัว RM',100.2,101.8);call('Jungle A2',101.9,103.4);call('Mage LM ไป LM2',103.6,111);
+  act('RM',100.3,101.9);act('A2',102,103.5);act('LM',103.8,105.8);act('LM',105.8,111,.5);act('LM2',105.9,111);
+  const r1=MI.RM,o1=win(t,100.4,102,.2);
   if(o1>0){F.dots.push({x:r1.x+34,y:r1.y-28,o:o1,lab:''});F.dots.push({x:r1.x+40,y:r1.y+20,o:o1*rp(t,100.55,100.75),lab:''})}
   const o2=win(t,102.1,103.6,.2);if(o2>0)F.dots.push({x:MI.A2.x+34,y:MI.A2.y-28,o:o2,lab:'JG'});
   const mv=ez(rp(t,104.8,106)),o3=rp(t,103.9,104.1);
-  if(o3>0)F.dots.push({x:MI.LM1.x+30+(MI.LM2.x-MI.LM1.x)*mv,y:MI.LM1.y-30+(MI.LM2.y-MI.LM1.y)*mv,o:o3,lab:'MAGE'});
-  seg(P('LM1'),P('LM2'),104.8,106,'#FF6B78',1,3);
+  if(o3>0)F.dots.push({x:MI.LM.x+30+(MI.LM2.x-MI.LM.x)*mv,y:MI.LM.y-30+(MI.LM2.y-MI.LM.y)*mv,o:o3,lab:'MAGE'});
+  seg(P('LM'),P('LM2'),104.8,106,'#FF6B78',1,3);
   const wo=rp(t,106.3,106.6);
-  if(wo>0)F.ov.push({k:'www',o:wo,items:[['ใคร · WHO','Mage',rp(t,106.4,106.7)],['ที่ไหน · WHERE','LM1',rp(t,107,107.3)],['ทำอะไร · WHAT','→ LM2',rp(t,107.6,107.9)]]});
+  if(wo>0)F.ov.push({k:'www',o:wo,items:[['ใคร · WHO','Mage',rp(t,106.4,106.7)],['ที่ไหน · WHERE','LM',rp(t,107,107.3)],['ทำอะไร · WHAT','→ LM2',rp(t,107.6,107.9)]]});
  }
  else{
   M.forEach((m,i)=>{const st=F.m[m.id],s0=111+i*.03;st.o=.3+.7*ez(rp(t,s0,s0+.3));st.pop=s0});
@@ -794,7 +905,7 @@ function Marker({m,st,ms,t,live,tap}){
   ${tap?html`<circle r=${Math.max(r+6,36)} fill="transparent"/>`:null}
   ${st.a>.02?html`<circle r=${r+8} fill=${gc} opacity=${st.a*.5} filter="url(#gl)"/>`:null}
   ${st.a>.02&&live?html`<circle r=${r+3+16*ph} fill="none" stroke=${gc} strokeWidth="2" opacity=${st.a*(1-ph)*.65}/>`:null}
-  ${st.a>.02&&!live?html`<circle className="cring" r=${r+4} fill="none" stroke=${gc} strokeWidth="3"/>`:null}
+  ${st.a>.02&&!live&&!st.still?html`<circle className="cring" r=${r+4} fill="none" stroke=${gc} strokeWidth="3"/>`:null}
   <circle r=${r} fill=${fill} stroke=${stroke} strokeWidth=${3+st.a*2.5}/>
   ${st.lab?html`<text dy=".36em" textAnchor="middle" fill="#fff" fontSize=${fs} fontWeight="700" fontFamily="'Space Grotesk',Inter,sans-serif">${m.id}</text>`:st.q?html`<text dy=".36em" textAnchor="middle" fill="#C9D3DC" fontSize=${26*ms} fontWeight="700">?</text>`:null}
  </g>`;
@@ -811,13 +922,13 @@ function Base({b,a,t,live}){
 function MapSVG({F,ms=1,live=true,tap}){
  const t=F.t,c=F.cam,w=W/c.z,h=H/c.z,x=cl(c.x-w/2,0,W-w),y=cl(c.y-h/2,0,H-h);
  const zc=z=>ZONE[z].s;
- return html`<svg viewBox=${`${x} ${y} ${w} ${h}`} preserveAspectRatio="xMidYMid meet" role="img" aria-label="แผนที่ระบบคอลเอาต์ 36 จุด ฐานเราซ้ายล่าง ฐานศัตรูขวาบน">
+ return html`<svg xmlns="http://www.w3.org/2000/svg" viewBox=${`${x} ${y} ${w} ${h}`} preserveAspectRatio="xMidYMid meet" role="img" aria-label="แผนที่ระบบคอลเอาต์ 36 จุด ฐานเราซ้ายล่าง ฐานศัตรูขวาบน">
   <defs><filter id="gl" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="9"/></filter></defs>
   <g opacity=${F.mapO}>
    <${Terrain}/>
    ${['A','B','C','D'].map(z=>html`<polygon key=${z} points=${pts(ZPOLY[z])} fill=${zc(z)} fillOpacity=${.05+.17*F.zones[z]} stroke=${zc(z)} strokeOpacity=${.3+.55*F.zones[z]} strokeWidth=${2+2*F.zones[z]} strokeDasharray="12 9"/>`)}
    <${Rocks}/>
-   ${F.zl>0?['A','B','C','D'].map(z=>html`<text key=${'zl'+z} x=${ZLAB[z][0]} y=${ZLAB[z][1]} dy=".36em" textAnchor="middle" fontSize="150" fontWeight="700" fontFamily="'Space Grotesk',sans-serif" fill=${zc(z)} opacity=${.28*F.zl*(.4+.6*F.zones[z])}>${z}</text>`):null}
+   ${F.zl>0?['A','B','C','D'].map(z=>html`<text key=${'zl'+z} x=${ZLAB[z][0]} y=${ZLAB[z][1]} dy=".36em" textAnchor="middle" fontSize="130" fontWeight="800" fontFamily="'Space Grotesk',Inter,sans-serif" fill=${zc(z)} stroke="#0B1218" strokeWidth="10" strokeLinejoin="round" style=${{paintOrder:'stroke'}} opacity=${F.zl*(.35+.6*F.zones[z])} pointerEvents="none">${z}</text>`):null}
    ${F.mid>0?html`<line x1=${BASES.our.x} y1=${BASES.our.y} x2=${BASES.enemy.x} y2=${BASES.enemy.y} stroke="#B1E9FF" strokeWidth="3" strokeDasharray="14 10" opacity=${F.mid*.7}/>`:null}
    ${F.ghost&&F.ghost.po>0?html`<g transform=${`rotate(${F.ghost.ang} ${CTR.x} ${CTR.y})`} opacity=${F.ghost.po*.7}>${['A','B'].map(z=>html`<polygon key=${z} points=${pts(ZPOLY[z])} fill="#82C3FF" fillOpacity=".12" stroke="#82C3FF" strokeWidth="3" strokeDasharray="6 6"/>`)}</g>`:null}
    ${F.groups.map((g,i)=>g.o>0?html`<polyline key=${'g'+i} points=${g.ids.map(id=>MI[id].x+','+MI[id].y).join(' ')} fill="none" stroke=${g.c} strokeOpacity=${.17*g.o} strokeWidth=${MI[g.ids[0]].r*2*ms+34} strokeLinecap="round" strokeLinejoin="round"/>`:null)}
@@ -843,7 +954,7 @@ function Overlay({F,onReplay,onTrain}){
   ${scrim>0?html`<div style=${{position:'absolute',inset:0,background:'#060B0F',opacity:scrim*.45}}/>`:null}
   ${F.ov.map((o,i)=>{
    if(o.k==='card')return html`<div key=${i} className="card" style=${{opacity:o.o}}><div className="k">${o.kk}</div><div className="h">${o.h}</div><div className="th">${o.th}</div><div className="bar" style=${{width:(o.p*60)+'%'}}/></div>`;
-   if(o.k==='title')return html`<div key=${i} className="card" style=${{opacity:o.o}}><div className="k" style=${{letterSpacing:(.2+.3*(1-o.p))+'em'}}>MLBB</div><div className="h">TACTICAL<br/>CALLOUT SYSTEM</div><div className="th">EP.01 · จำ 36 พุ่มด้วย 3 กฎง่าย ๆ</div></div>`;
+   if(o.k==='title')return html`<div key=${i} className="card" style=${{opacity:o.o}}><div className="k" style=${{letterSpacing:(.2+.3*(1-o.p))+'em'}}>RADALIBAR · MLBB</div><div className="h">TACTICAL<br/>CALLOUT SYSTEM</div><div className="th">EP.01 · จำ 36 พุ่มด้วย 3 กฎง่าย ๆ</div></div>`;
    if(o.k==='stats')return html`<div key=${i} className="card stats" style=${{opacity:o.o}}>${o.items.map(([n,l,p])=>html`<div key=${l} style=${{opacity:p,transform:`translateY(${(1-p)*.4}em)`}}><span>${n}</span> ${l}</div>`)}</div>`;
    if(o.k==='comm')return html`<div key=${i} className="comm" style=${o.pos==='tc'?{left:'50%',top:'4%',transform:'translateX(-50%)',opacity:o.o,alignItems:'center'}:{left:'3%',top:'4%',opacity:o.o}}>${o.items.map((b,j)=>b.o>0?html`<div key=${j} className=${'bub'+(b.call?' call':'')} style=${{opacity:b.o,transform:`translateY(${(1-b.o)*.5}em)`}}><i>${b.who}</i>${b.tx}</div>`:null)}</div>`;
    if(o.k==='kill')return html`<div key=${i} className="kill" style=${{opacity:o.o}}>MM · ถูกกำจัด</div>`;
@@ -871,22 +982,17 @@ function Panel({si,F,t}){
  else if(si===2)body=html`<div className="grp"><div className="gl">L · เลนซ้าย (Left)</div><${Chips} list=${ids('L')} F=${F}/></div><div className="grp"><div className="gl">R · เลนขวา (Right)</div><${Chips} list=${ids('R')} F=${F}/></div><div className="note">L1 และ R1 เริ่มจากพุ่มที่ใกล้บ้านเราที่สุดเสมอ แล้วไล่ไปหาบ้านศัตรู</div>`;
  else if(si===3)body=html`<div className="grp"><div className="gl">A · ป่าม่วงฝั่งเรา (2 ชุด)</div><${Chips} list=${['A1','A2','A3']} F=${F}/><${Chips} list=${['A4','A5','A6']} F=${F}/></div><div className="grp"><div className="gl">B · ป่าส้มฝั่งเรา</div><${Chips} list=${ids('B')} F=${F}/></div><div className="grp"><div className="gl">C · D · ป่าฝั่งศัตรู</div><${Chips} list=${[...ids('C'),...ids('D')]} F=${F}/></div><div className="note">นับจากฐานเจ้าของป่าออกไปตามกลุ่มพุ่ม ลำดับเน้นการจัดกลุ่มให้จำง่าย ไม่ได้เรียงตามระยะทางเป๊ะ ๆ</div>`;
  else if(si===4)body=html`<div className="grp"><div className="gl">A ↔ D</div><div className="pair">${[1,2,3,4,5,6].map(n=>html`<${React.Fragment} key=${n}><${Chip} id=${'A'+n} a=${F.m['A'+n].a}/><span>↔</span><${Chip} id=${'D'+n} a=${F.m['D'+n].a}/><//>`)}</div></div><div className="grp"><div className="gl">B ↔ C</div><div className="pair">${[1,2,3,4,5].map(n=>html`<${React.Fragment} key=${n}><${Chip} id=${'B'+n} a=${F.m['B'+n].a}/><span>↔</span><${Chip} id=${'C'+n} a=${F.m['C'+n].a}/><//>`)}</div></div><div className="note">ความสมมาตรเป็นแบบประมาณ ใช้เป็นตัวช่วยจำ ตำแหน่งจริงยึดตามแผนที่</div>`;
- else if(si===5)body=html`<div className="grp"><div className="gl">LM = LEFT MID · กลางซ้าย</div><${Chips} list=${ids('LM')} F=${F}/></div><div className="grp"><div className="gl">RM = RIGHT MID · กลางขวา</div><${Chips} list=${ids('RM')} F=${F}/></div><div className="note">เลข 1 คือพุ่มที่ติดเลนกลาง เลข 2 คือพุ่มถัดออกไป</div>`;
- else if(si===6)body=html`<div className="grp"><div className="gl">สูตรคอล</div><div className="big">ใคร · ที่ไหน · ทำอะไร</div></div><div className="note">“สองตัว RM1”<br/>“Jungle A2”<br/>“Mage LM1 ไป LM2”</div><div className="note">พูดให้สั้น เพื่อให้เพื่อนมีเวลาตัดสินใจ</div>`;
+ else if(si===5)body=html`<div className="grp"><div className="gl">LM = LEFT MID · กลางซ้าย</div><${Chips} list=${ids('LM')} F=${F}/></div><div className="grp"><div className="gl">RM = RIGHT MID · กลางขวา</div><${Chips} list=${ids('RM')} F=${F}/></div><div className="note">LM และ RM คือพุ่มที่ติดเลนกลาง ส่วน LM2 และ RM2 คือพุ่มถัดออกไป</div>`;
+ else if(si===6)body=html`<div className="grp"><div className="gl">สูตรคอล</div><div className="big">ใคร · ที่ไหน · ทำอะไร</div></div><div className="note">“สองตัว RM”<br/>“Jungle A2”<br/>“Mage LM ไป LM2”</div><div className="note">พูดให้สั้น เพื่อให้เพื่อนมีเวลาตัดสินใจ</div>`;
  else body=html`${[['01','เลนข้าง — นับจากบ้านเรา',ZONE.L.s,111.5],['02','ในป่า — นับจากบ้านเจ้าของป่า',ZONE.A.s,112.8],['03','กลางน้ำ — นับจากกลางออกไป',ZONE.LM.s,114.1]].map(([n,tx,c,s])=>html`<div key=${n} className="rule" style=${{opacity:t>=s?1:.3}}><b style=${{color:c}}>${n}</b><span>${tx}</span></div>`)}`;
- return html`<aside><div><div className="sn">SCENE ${String(si+1).padStart(2,'0')} / 08</div><div className="st">${sc.en}</div><div className="sth">${sc.th}</div></div>${body}<div className="disc">โปรเจกต์ฝึกซ้อมที่แฟนเกมทำขึ้นเอง (unofficial fan-made) ไม่มีส่วนเกี่ยวข้องกับ Moonton, MLBB หรือ MPL · ระบบคอลเอาต์นี้ออกแบบขึ้นเพื่อการสื่อสารภายในทีม ไม่ใช่มาตรฐานทางการ</div></aside>`;
+ return html`<aside><div><div className="sn">SCENE ${String(si+1).padStart(2,'0')} / 08</div><div className="st">${sc.en}</div><div className="sth">${sc.th}</div></div>${body}<div className="disc">${DISC}</div></aside>`;
 }
 
 /* =========================================================
    ICONS + small hooks
    ========================================================= */
-const IC={play:['M7 4.5l12 7.5-12 7.5z',1],pause:['M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z',1],restart:['M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5'],prev:['M6 5v14M19 5l-10 7 10 7z'],next:['M18 5v14M5 5l10 7-10 7z'],fs:['M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'],snd:['M4 9.5h3.5L12 6v12l-4.5-3.5H4zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11'],mute:['M4 9.5h3.5L12 6v12l-4.5-3.5H4zM16 9.5l5 5M21 9.5l-5 5'],cc:['M3.5 6h17v12h-17zM10.5 10.2a2.3 2.3 0 1 0 0 3.6M16.5 10.2a2.3 2.3 0 1 0 0 3.6'],gear:['M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4'],tv:['M3.5 5h17v11h-17zM8 20h8M12 16v4']};
+const IC={play:['M7 4.5l12 7.5-12 7.5z',1],pause:['M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z',1],restart:['M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5'],prev:['M6 5v14M19 5l-10 7 10 7z'],next:['M18 5v14M5 5l10 7-10 7z'],fs:['M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'],snd:['M4 9.5h3.5L12 6v12l-4.5-3.5H4zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11'],mute:['M4 9.5h3.5L12 6v12l-4.5-3.5H4zM16 9.5l5 5M21 9.5l-5 5'],cc:['M3.5 6h17v12h-17zM10.5 10.2a2.3 2.3 0 1 0 0 3.6M16.5 10.2a2.3 2.3 0 1 0 0 3.6'],gear:['M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4'],tv:['M3.5 5h17v11h-17zM8 20h8M12 16v4'],plus:['M12 5v14M5 12h14'],minus:['M5 12h14'],dl:['M12 4v11M7 10l5 5 5-5M5 20h14'],share:['M12 15V4M8 8l4-4 4 4M5 13v6h14v-6'],copy:['M8 8h11v12H8zM5 16V4h11']};
 const Ic=({n})=>{const [d,f]=IC[n];return html`<svg viewBox="0 0 24 24" fill=${f?'currentColor':'none'} stroke=${f?'none':'currentColor'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d=${d}/></svg>`};
-function useFit(){
- const ref=useRef(null);const [sz,setSz]=useState({w:0,h:0});
- useEffect(()=>{const el=ref.current;if(!el)return;const fit=()=>{const r=el.getBoundingClientRect();let w=r.width,h=w*H/W;if(h>r.height&&r.height>0){h=r.height;w=h*W/H}setSz({w:Math.floor(w),h:Math.floor(h)})};const ro=new ResizeObserver(fit);ro.observe(el);fit();return()=>ro.disconnect()},[]);
- return [ref,sz];
-}
 const fmt=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
@@ -948,10 +1054,104 @@ const ST_TH={idle:'โหลดเมื่อกดเล่นครั้ง�
 const MODE_TH={narr:'ไฟล์เสียงพากย์ MP3 ของบทเรียน',user:'ไฟล์ที่คุณอัปโหลด',tts:'เสียงสังเคราะห์ของเบราว์เซอร์ (สำรอง)',none:'ไม่มีเสียงพากย์ — แสดงซับไทย'};
 
 /* =========================================================
+   STABILITY HELPERS (V1.3)
+   ========================================================= */
+const SITE_URL='https://rada-ozaka.github.io/mlbb-training/';
+const DISC='โปรเจกต์เพื่อการศึกษาที่แฟนเกมทำขึ้นอย่างอิสระ ไม่มีส่วนเกี่ยวข้องกับ Moonton, MLBB หรือ MPL · ระบบคอลเอาต์นี้ออกแบบเอง ไม่ใช่มาตรฐานทางการ';
+const CQ=(()=>{try{return !!(window.CSS&&CSS.supports('container-type','size'))}catch(e){return false}})();
+/* Map box: sized by CSS (container queries + aspect-ratio). The map is ALWAYS rendered;
+   a JS measurement is only a fallback for browsers without container queries, it
+   re-attaches whenever the container element changes and ignores zero-size readings. */
+function MapBox({children,className,boxRef,onClick}){
+ const [wrap,setWrap]=useState(null);const [sz,setSz]=useState(null);
+ useEffect(()=>{if(CQ||!wrap)return;
+  const fit=()=>{const r=wrap.getBoundingClientRect();if(r.width<2||r.height<2)return;let w=r.width,h=w*H/W;if(h>r.height){h=r.height;w=h*W/H}setSz({w:Math.floor(w),h:Math.floor(h)})};
+  fit();let ro=null;if(window.ResizeObserver){ro=new ResizeObserver(fit);ro.observe(wrap)}
+  const ev=['resize','orientationchange','pageshow'];ev.forEach(e=>addEventListener(e,fit));
+  return()=>{if(ro)ro.disconnect();ev.forEach(e=>removeEventListener(e,fit))}},[wrap]);
+ const st=!CQ&&sz?{width:sz.w,height:sz.h,fontSize:Math.max(9,sz.w*.0155)+'px'}:undefined;
+ return html`<div className=${'wrap'+(className?' '+className:'')} ref=${setWrap}><div className=${'box'+(CQ?'':' nocq')} ref=${boxRef} style=${st} onClick=${onClick}>${children}</div></div>`;
+}
+function useNarrow(){
+ const get=()=>{try{return matchMedia('(max-width: 600px)').matches}catch(e){return (window.innerWidth||1000)<600}};
+ const [n,setN]=useState(get);
+ useEffect(()=>{const h=()=>setN(get());const ev=['resize','orientationchange','pageshow'];ev.forEach(e=>addEventListener(e,h));return()=>ev.forEach(e=>removeEventListener(e,h))},[]);
+ return n;
+}
+class Boundary extends React.Component{
+ constructor(p){super(p);this.state={err:null,n:0}}
+ static getDerivedStateFromError(err){return{err}}
+ componentDidCatch(err,info){try{console.error('[Radalibar] '+(this.props.name||'view')+' crashed',err,info&&info.componentStack)}catch(e){}}
+ render(){
+  if(!this.state.err)return html`<${React.Fragment} key=${this.state.n}>${this.props.children}<//>`;
+  const msg=String((this.state.err&&this.state.err.message)||this.state.err).slice(0,180);
+  return html`<div className="crash" role="alert"><div className="tq">ส่วนนี้แสดงผลไม่สำเร็จ</div>
+   <div className="note">ไม่ต้องรีโหลดหน้าเว็บ กด “ลองใหม่” เพื่อเปิดส่วนนี้อีกครั้ง สถิติของคุณยังอยู่ครบ</div><code>${msg}</code>
+   <div className="row2"><button className="btn pri" onClick=${()=>this.setState(s=>({err:null,n:s.n+1}))}>ลองใหม่</button>
+   ${this.props.onHome?html`<button className="btn" onClick=${()=>{this.setState(s=>({err:null,n:s.n+1}));this.props.onHome()}}>ไปหน้าวิดีโอ</button>`:null}</div></div>`;
+ }
+}
+const Foot=()=>html`<footer className="foot">
+ <div className="fb1"><span className="logo sm" aria-hidden="true">R</span><b>Radalibar</b><span>TACTICAL TRAINING CENTER · By Rada_Ozaka</span><i>Don't just play. Train to compete.</i></div>
+ <div>© 2026 Rada_Ozaka. All rights reserved. · Designed & Developed by Rada_Ozaka · Contact: <a href="mailto:rada.ozaka@gmail.com">rada.ozaka@gmail.com</a></div>
+ <div>Independent fan-made educational project. Not affiliated with or endorsed by Moonton, Mobile Legends: Bang Bang, or MPL. Copyright applies to original project content, code and designs, subject to third-party rights and licenses.</div>
+</footer>`;
+function saveBlob(blob,name){try{const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();return url}catch(e){return null}}
+function copyText(text){
+ const fb=()=>{try{const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();return ok}catch(e){return false}};
+ if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(text).then(()=>true,()=>fb());
+ return Promise.resolve(fb());
+}
+const toBlob=c=>new Promise(res=>{try{c.toBlob(b=>res(b),'image/png')}catch(e){res(null)}});
+function ImgModal({url,title,note,onClose}){
+ useEffect(()=>{const k=e=>{if(e.key==='Escape')onClose()};addEventListener('keydown',k);return()=>removeEventListener('keydown',k)},[]);
+ return html`<div className="modal" role="dialog" aria-label=${title} onClick=${e=>{if(e.target===e.currentTarget)onClose()}}><div className="mbox"><h3>${title}</h3><img src=${url} alt=${title}/><div className="note">${note}</div><div className="row2"><a className="btn pri" href=${url} download=${'radalibar-'+Date.now()+'.png'}>ดาวน์โหลดอีกครั้ง</a><button className="btn" onClick=${onClose}>ปิด</button></div></div></div>`;
+}
+const useToast=()=>{const [m,setM]=useState('');const h=useRef(0);useEffect(()=>()=>clearTimeout(h.current),[]);return[m,x=>{setM(x);clearTimeout(h.current);h.current=setTimeout(()=>setM(''),2800)}]};
+const fmtDate=ts=>ts?new Date(ts).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'}):'ก่อน V1.3';
+
+/* =========================================================
+   STATISTICS (localStorage only) — migrates V1.0–V1.2 keys
+   ========================================================= */
+const SKEY='radalibar.ep01.stats';
+const QT=[['p2c','จุด → รหัส','Point to Code'],['c2p','รหัส → จุด','Code to Point'],['mix','สุ่มทั้งสองแบบ','Mixed Mode']];
+const QTN=Object.fromEntries(QT.map(q=>[q[0],q]));
+const LIMS=[2,3,5];
+const MODES=[['p2c','จุด → รหัส','Point to Code'],['c2p','รหัส → จุด','Code to Point'],['mir','หาคู่สมมาตร','Mirror'],['spd','ท้าความเร็ว','Speed']];
+const MODEN=Object.fromEntries(MODES.map(q=>[q[0],q]));
+const fixId=id=>id==='LM'+'1'?'LM':id==='RM'+'1'?'RM':id; // V1.3 rename: legacy LM1/RM1 → LM/RM
+const STATS=(()=>{
+ const fresh=()=>({v:2,n:0,c:0,tSum:0,tN:0,cur:0,best:0,modes:{p2c:{n:0,c:0},c2p:{n:0,c:0},mir:{n:0,c:0},spd:{n:0,c:0}},ch:0,pb:{},sessions:[],miss:{}});
+ const better=(a,b)=>!b||a.c>b.c||(a.c===b.c&&a.avg<b.avg);
+ const load=()=>{
+  let s=lsGet(SKEY);
+  if(!s||s.v!==2){s=fresh();
+   const imp=(qt,lim,o)=>{if(!o||typeof o.acc!=='number')return;const r={c:typeof o.c==='number'?o.c:Math.round(o.acc/10),acc:o.acc,avg:+o.avg||0,date:null,legacy:1};const k=qt+'.'+lim;if(better(r,s.pb[k]))s.pb[k]=r};
+   QT.forEach(([qt])=>LIMS.forEach(l=>imp(qt,l,lsGet('mlbbEp01.speedPB.'+qt+'.'+l))));
+   LIMS.forEach(l=>imp('mix',l,lsGet('mlbbEp01.speedPB.'+l)));}
+  const f=fresh();s=Object.assign(f,s);s.modes=Object.assign(fresh().modes,s.modes||{});
+  const miss={};for(const k in s.miss||{}){const k2=fixId(k);if(MI[k2])miss[k2]=(miss[k2]||0)+(+s.miss[k]||0)}s.miss=miss;
+  s.sessions=(Array.isArray(s.sessions)?s.sessions:[]).map(x=>({...x,wrong:(x.wrong||[]).map(fixId)}));
+  return s};
+ let s;try{s=load()}catch(e){s=fresh()}lsSet(SKEY,s);
+ const subs=new Set();let ver=0;const save=()=>{lsSet(SKEY,s);ver++;subs.forEach(f=>f(ver))};
+ return{get:()=>s,subs,better,
+  answer(mode,ok,time,id){s.n++;if(ok)s.c++;if(typeof time==='number'&&time>=0&&time<120){s.tSum+=time;s.tN++}
+   const m=s.modes[mode]||(s.modes[mode]={n:0,c:0});m.n++;if(ok)m.c++;
+   if(ok){s.cur++;s.best=Math.max(s.best,s.cur)}else{s.cur=0;if(id){const k=fixId(id);s.miss[k]=(s.miss[k]||0)+1}}save()},
+  challenge(r){s.ch++;const rec={c:r.c,acc:r.acc,avg:r.avg,date:Date.now()},k=r.qt+'.'+r.lim,had=!!s.pb[k],pb=better(rec,s.pb[k]);if(pb)s.pb[k]=rec;
+   s.sessions.unshift({date:rec.date,qt:r.qt,lim:r.lim,c:r.c,acc:r.acc,avg:r.avg,wrong:r.wrong.map(fixId),pb});s.sessions=s.sessions.slice(0,20);save();return pb&&(had||r.c>0)},
+  reset(){s=fresh();save()}};
+})();
+function useStats(){const [,f]=useState(0);useEffect(()=>{STATS.subs.add(f);return()=>{STATS.subs.delete(f)}},[]);return STATS.get()}
+
+/* =========================================================
    APP — centralized timeline controller (one rAF loop)
    ========================================================= */
+const VIEWS=[['video','วิดีโอ','Video'],['study','ศึกษาแผนที่','Study Map'],['train','ฝึกจำ','Training'],['stats','สถิติ','Statistics']];
+const hashView=()=>{const h=(location.hash||'').slice(1);return VIEWS.some(v=>v[0]===h)?h:'video'};
 function App(){
- const [view,setView]=useState('video');
+ const [view,setView]=useState(hashView);
  const [t,setT]=useState(0);
  const [playing,setPlaying]=useState(false);
  const [set,setSet]=useState(()=>({subs:true,sound:true,voice:'auto',voiceURI:'',rm:prefersRM(),rate:1}));
@@ -959,17 +1159,17 @@ function App(){
  const [popOpen,setPopOpen]=useState(false);
  const [present,setPresent]=useState(false);
  const [mv,setMv]=useState(false);
- const [toast,setToast]=useState('');
+ const [toast,flash]=useToast();
  const [file,setFile]=useState(null);
  useAud();
  const S=useRef(set);S.current=set;
  const E=useRef({t:0,playing:false,last:0,hold:0,spIdx:-1,u:null,shown:-1}).current;
  const rootRef=useRef(null);
- const [fitRef,sz]=useFit();
- const ms=sz.w&&sz.w<560?1.18:1;
+ const narrow=useNarrow();
+ const ms=narrow?1.18:1;
 
  const ttsOK=typeof speechSynthesis!=='undefined'&&typeof SpeechSynthesisUtterance!=='undefined';
- useEffect(()=>{if(!ttsOK)return;const load=()=>setVoices(speechSynthesis.getVoices().filter(v=>/^th/i.test(v.lang)));load();speechSynthesis.addEventListener?.('voiceschanged',load);return()=>speechSynthesis.removeEventListener?.('voiceschanged',load)},[]);
+ useEffect(()=>{if(!ttsOK)return;const load=()=>{try{setVoices(speechSynthesis.getVoices().filter(v=>/^th/i.test(v.lang)))}catch(e){}};load();try{speechSynthesis.addEventListener('voiceschanged',load)}catch(e){}return()=>{try{speechSynthesis.removeEventListener('voiceschanged',load)}catch(e){}}},[]);
  const pickVoice=()=>{if(!ttsOK)return null;const th=speechSynthesis.getVoices().filter(v=>/^th/i.test(v.lang));return th.find(v=>v.voiceURI===S.current.voiceURI)||th.find(v=>/niwat|male|ชาย/i.test(v.name))||th[0]||null};
  const thaiAvail=()=>{if(!ttsOK)return false;const all=speechSynthesis.getVoices();return all.length===0||all.some(v=>/^th/i.test(v.lang))};
  const mode=()=>{const s=S.current;if(!s.sound||s.voice==='off')return'none';
@@ -986,14 +1186,15 @@ function App(){
   try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();speechSynthesis.resume();const u=new SpeechSynthesisUtterance(c.sp);u.lang='th-TH';if(v)u.voice=v;u.rate=cl(S.current.rate,.5,2);u.pitch=c.call?1.05:.92;
    u.onend=u.onerror=()=>{if(E.u===u)E.u=null};E.u=u;E.spIdx=i;E.hold=0;speechSynthesis.speak(u)}catch(e){}
  };
- const syncAudio=play=>{const el=curEl();[AUD.narr,AUD.user].forEach(a=>{if(a!==el&&!a.paused)a.pause()});if(!el)return;
+ const syncAudio=play=>{try{const el=curEl();[AUD.narr,AUD.user].forEach(a=>{if(a!==el&&!a.paused)a.pause()});if(!el)return;
   AUD.applyNarr();el.playbackRate=S.current.rate;
   if(el.duration&&E.t>=el.duration){el.pause();return}
-  try{el.currentTime=E.t}catch(e){}if(play)el.play().catch(()=>{});else el.pause()};
+  try{el.currentTime=E.t}catch(e){}if(play){const p=el.play();if(p&&p.catch)p.catch(()=>{})}else el.pause()}catch(e){}};
 
  /* the single animation loop */
  useEffect(()=>{
   let id;const loop=now=>{
+   try{
    const dt=Math.min(.1,Math.max(0,(now-(E.last||now))/1000));E.last=now;
    if(E.playing){
     let nt=E.t+dt*S.current.rate;
@@ -1006,10 +1207,11 @@ function App(){
     if(E.t>=DUR){E.t=DUR;E.playing=false;setPlaying(false);stopSpeech();AUD.narr.pause();AUD.user.pause();AUD.music(false)}
    }
    if(E.t!==E.shown){E.shown=E.t;setT(E.t)}
+   }catch(e){try{console.error(e)}catch(_){}}
    id=requestAnimationFrame(loop);
   };
   id=requestAnimationFrame(loop);
-  return()=>{cancelAnimationFrame(id);stopSpeech()};
+  return()=>{cancelAnimationFrame(id);stopSpeech();try{AUD.narr.pause();AUD.user.pause();AUD.music(false)}catch(e){}};
  },[]);
 
  const play=()=>{
@@ -1028,7 +1230,6 @@ function App(){
  const si=sceneIdx(t);
  const prevScene=()=>goScene(t-SCENES[si].s>1.5?si:si-1);
  const nextScene=()=>goScene(si+1);
- const flash=m=>{setToast(m);clearTimeout(flash.h);flash.h=setTimeout(()=>setToast(''),2600)};
  const doFS=()=>{const el=rootRef.current;try{if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else{const r=(el.requestFullscreen||el.webkitRequestFullscreen);if(!r)throw 0;const p=r.call(el);if(p&&p.catch)p.catch(()=>flash('เบราว์เซอร์ไม่อนุญาตโหมดเต็มจอในกรอบนี้ ลองเปิดหน้านี้ในแท็บของตัวเอง'))}}catch(e){flash('เบราว์เซอร์ไม่อนุญาตโหมดเต็มจอในกรอบนี้')}};
  const upd=p=>setSet(s=>({...s,...p}));
  useEffect(()=>{ // audio side-effects of settings and file status
@@ -1038,6 +1239,15 @@ function App(){
  },[set.sound,set.voice,set.rate,AUD.st.narr,AUD.st.user]);
  const onFile=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(file)URL.revokeObjectURL(file.url);const url=URL.createObjectURL(f);AUD.setUser(url);setFile({name:f.name,url});upd({voice:'file'});stopSpeech()};
  const togglePresent=()=>{setPresent(p=>!p);setPopOpen(false)};
+ const go=v=>{if(v===view)return;if(E.playing)pause();setPresent(false);setPopOpen(false);setView(v);try{history.replaceState(null,'','#'+v)}catch(e){}};
+ /* page restoration (back/forward cache), tab hiding, hash navigation */
+ useEffect(()=>{
+  const show=e=>{E.last=performance.now();E.shown=-1;if(e&&e.persisted){if(E.playing)pause();setView(hashView())}};
+  const vis=()=>{if(document.hidden&&E.playing)pause()};
+  const hc=()=>{const v=hashView();setView(cur=>{if(cur===v)return cur;if(E.playing)pause();return v})};
+  addEventListener('pageshow',show);document.addEventListener('visibilitychange',vis);addEventListener('hashchange',hc);
+  return()=>{removeEventListener('pageshow',show);document.removeEventListener('visibilitychange',vis);removeEventListener('hashchange',hc)};
+ },[]);
 
  useEffect(()=>{const k=e=>{
   if(e.target.closest&&e.target.closest('input,select,textarea'))return;
@@ -1054,25 +1264,19 @@ function App(){
  const F=useMemo(()=>frame(t),[t]);
  const live=!set.rm;
  const Fv=useMemo(()=>{if(!set.rm)return F;const G={...F,cam:{x:W/2,y:H/2,z:1},ghost:F.ghost?{...F.ghost,ang:180,items:F.ghost.items.map(g=>({...g,x:MI[PARTNER[g.id]].x,y:MI[PARTNER[g.id]].y}))}:null};return G},[F,set.rm]);
+ const poster=!playing&&t<0.05;
+ const Fp=useMemo(()=>poster?{...Fv,mapO:.55}:Fv,[Fv,poster]);
  const ci=cueAt(t),cue=ci>=0?CUES[ci]:null;
  const progRef=useRef(null);
- const seekEv=e=>{const r=progRef.current.getBoundingClientRect();seek((e.clientX-r.left)/r.width*DUR)};
- const goTrain=()=>{pause();setView('train');setPresent(false)};
+ const seekEv=e=>{const el=progRef.current;if(!el)return;const r=el.getBoundingClientRect();if(r.width>0)seek((e.clientX-r.left)/r.width*DUR)};
  const thVoice=voices[0];
 
- return html`<div ref=${rootRef} className=${'app'+(present?' present':'')+(present&&mv?' mv':'')+(present&&!mv?' idle':'')}>
-  <header>
-   <a className="home" href="../../" title="บทเรียนทั้งหมด" aria-label="บทเรียนทั้งหมด">‹</a><div className="brand">MLBB TACTICAL CALLOUT SYSTEM · EP.01<small>จำ 36 พุ่มด้วย 3 กฎง่าย ๆ · V1.2</small></div>
-   <div className="tabs" role="group" aria-label="โหมด"><button aria-pressed=${view==='video'} onClick=${()=>setView('video')}>วิดีโอ</button><button aria-pressed=${view==='train'} onClick=${goTrain}>ฝึกจำ</button></div>
-  </header>
-  ${view==='video'?html`
+ const videoView=html`
   <div className="main">
    <div className="stage">
-    <div className="wrap" ref=${fitRef}>
-     <div className="box" style=${{width:sz.w,height:sz.h,'--u':(sz.w/100)+'px'}} onClick=${e=>{if(e.target.closest('button'))return;if(present)toggle()}}>
-      ${sz.w?html`<${MapSVG} F=${Fv} ms=${ms} live=${live}/><${Overlay} F=${Fv} onReplay=${restart} onTrain=${goTrain}/>`:null}
-     </div>
-    </div>
+    <${MapBox} onClick=${e=>{if(e.target.closest('button'))return;if(present)toggle()}}>
+     <${MapSVG} F=${Fp} ms=${ms} live=${live}/>${poster?html`<button className="poster" onClick=${toggle} aria-label="เล่นวิดีโอ EP.01"><span className="pp"><${Ic} n="play"/></span><b>EP.01 · Bush Callout System</b><small>จำ 36 พุ่มด้วย 3 กฎง่าย ๆ · 2 นาที</small></button>`:html`<${Overlay} F=${Fv} onReplay=${restart} onTrain=${()=>go('train')}/>`}
+    <//>
     <div className="mline">${SCENES[si].en}<span>${SCENES[si].th}</span></div>
     <div className="subs" aria-live="polite">${set.subs&&cue?html`<div className=${'sub'+(cue.call?' call':'')}>${cue.tx}</div>`:null}</div>
    </div>
@@ -1080,7 +1284,7 @@ function App(){
   </div>
   <div className="ctl">
    <div className="prog" ref=${progRef} role="slider" aria-label="ไทม์ไลน์" aria-valuemin="0" aria-valuemax=${DUR} aria-valuenow=${Math.round(t)} tabIndex="0"
-    onPointerDown=${e=>{e.currentTarget.setPointerCapture(e.pointerId);seekEv(e)}} onPointerMove=${e=>{if(e.buttons)seekEv(e)}}
+    onPointerDown=${e=>{try{e.currentTarget.setPointerCapture(e.pointerId)}catch(_){}seekEv(e)}} onPointerMove=${e=>{if(e.buttons)seekEv(e)}}
     onKeyDown=${e=>{if(e.key==='ArrowRight'){e.stopPropagation();e.preventDefault();seek(E.t+5)}if(e.key==='ArrowLeft'){e.stopPropagation();e.preventDefault();seek(E.t-5)}}}>
     <div className="tr"><div className="fl" style=${{width:(t/DUR*100)+'%'}}/></div>
     ${SCENES.slice(1).map(s=>html`<div key=${s.s} className="tk" style=${{left:(s.s/DUR*100)+'%'}}/>`)}
@@ -1101,14 +1305,24 @@ function App(){
     <button className="ib" title="โหมดนำเสนอ (P)" aria-label="โหมดนำเสนอ" onClick=${togglePresent}><${Ic} n="tv"/></button>
     <button className="ib" title="เต็มจอ (F)" aria-label="เต็มจอ" onClick=${doFS}><${Ic} n="fs"/></button>
    </div>
-  </div>`:html`<${Training} ms=${ms} rm=${set.rm}/>`}
+  </div>`;
+
+ return html`<${React.Fragment}><div ref=${rootRef} className=${'app'+(present?' present':'')+(present&&mv?' mv':'')+(present&&!mv?' idle':'')}>
+  <header>
+   <a className="home" href="../../" title="Radalibar — บทเรียนทั้งหมด" aria-label="กลับหน้าแรก Radalibar">‹</a><span className="logo" aria-hidden="true">R</span>
+   <div className="brand">Radalibar<small>TACTICAL TRAINING CENTER · EP.01 Bush Callout System · V1.3</small></div>
+   <nav className="tabs" aria-label="เมนูบทเรียน">${VIEWS.map(([k,th,en])=>html`<button key=${k} aria-pressed=${view===k} aria-current=${view===k?'page':undefined} onClick=${()=>go(k)}>${th}<small>${en}</small></button>`)}</nav>
+  </header>
+  <${Boundary} key=${view} name=${view} onHome=${view==='video'?null:()=>go('video')}>
+   ${view==='video'?videoView:view==='study'?html`<${Study} ms=${ms}/>`:view==='train'?html`<${Training} ms=${ms}/>`:html`<${StatsPage} onTrain=${()=>go('train')}/>`}
+  <//>
   ${popOpen&&view==='video'?html`<div className="pop" role="dialog" aria-label="ตั้งค่า">
    <h3>เสียงพากย์</h3>
    <div className="hint">ตอนนี้ใช้: <b style=${{color:'#fff'}}>${MODE_TH[mode()]}</b></div>
    <label><input type="radio" name="v" checked=${set.voice==='auto'} onChange=${()=>upd({voice:'auto'})}/> อัตโนมัติ (แนะนำ)</label>
    <div className="hint">ไฟล์ MP3 ของบทเรียน → เสียงสังเคราะห์ไทยของเบราว์เซอร์ → ซับไทยอย่างเดียว · ไฟล์ ep01-narration.mp3: ${AUD.st.narr==='ok'?'พร้อม ('+fmt(AUD.narr.duration)+')':AUD.st.narr==='missing'?'ยังไม่มีไฟล์':ST_TH[AUD.st.narr]}</div>
    <label><input type="radio" name="v" checked=${set.voice==='tts'} onChange=${()=>upd({voice:'tts'})}/> เสียงสังเคราะห์ภาษาไทยของเบราว์เซอร์ (สำรอง)</label>
-   ${set.voice==='tts'?html`<div className="hint">${!ttsOK?'เบราว์เซอร์นี้ไม่รองรับ Web Speech API — วิดีโอจะเล่นพร้อมซับไทย':voices.length?html`<select style=${{width:'100%',maxWidth:'none'}} value=${set.voiceURI||(thVoice&&thVoice.voiceURI)} onChange=${e=>upd({voiceURI:e.target.value})}>${voices.map(v=>html`<option key=${v.voiceURI} value=${v.voiceURI}>${v.name} (${v.lang})</option>`)}</select>`:'ไม่พบเสียงภาษาไทยในอุปกรณ์นี้ — วิดีโอจะเล่นต่อพร้อมซับไทย (ติดตั้งเสียงไทยในระบบปฏิบัติการเพื่อเปิดเสียงพากย์)'}</div>`:null}
+   ${set.voice==='tts'?html`<div className="hint">${!ttsOK?'เบราว์เซอร์นี้ไม่รองรับ Web Speech API — วิดีโอจะเล่นพร้อมซับไทย':voices.length?html`<select style=${{width:'100%',maxWidth:'none'}} value=${set.voiceURI||(thVoice&&thVoice.voiceURI)} onChange=${e=>upd({voiceURI:e.target.value})}>${voices.map(v=>html`<option key=${v.voiceURI} value=${v.voiceURI}>${v.name} (${v.lang})</option>`)}</select>`:'ไม่พบเสียงภาษาไทยในอุปกรณ์นี้ — วิดีโอจะเล่นต่อพร้อมซับไทย'}</div>`:null}
    <label><input type="radio" name="v" checked=${set.voice==='file'} disabled=${!file} onChange=${()=>upd({voice:'file'})}/> ไฟล์เสียงพากย์ของฉัน ${file?html`<span className="hint">(${file.name})</span>`:null}</label>
    <label className="btn" style=${{justifyContent:'center'}}>เลือกไฟล์ MP3 / WAV<input type="file" accept="audio/mpeg,audio/mp3,audio/wav,audio/x-wav,.mp3,.wav" style=${{display:'none'}} onChange=${onFile}/></label>
    <div className="hint">ไฟล์จะเล่นจากเครื่องคุณเท่านั้น และซิงก์กับไทม์ไลน์ (วินาทีที่ 0 ของไฟล์ = เริ่มวิดีโอ)</div>
@@ -1121,10 +1335,102 @@ function App(){
    <h3>การแสดงผล</h3>
    <label><input type="checkbox" checked=${set.rm} onChange=${e=>upd({rm:e.target.checked})}/> ลดการเคลื่อนไหว (Reduced motion)</label>
    <div className="hint">โหมดนำเสนอ (ปุ่มจอหรือกด P) ซ่อนแถบควบคุมทั้งหมดเพื่อบันทึกหน้าจอ กด P หรือ Esc เพื่อออก คลิกที่แผนที่เพื่อเล่น/หยุด</div>
-   <div className="hint">ตรวจสอบตำแหน่ง: ${VALID.length?'พบปัญหา: '+VALID.join(', '):'36/36 จุด ID ไม่ซ้ำ ครบทุกโซน'}</div>
+   <div className="hint">ตรวจสอบตำแหน่ง: ${VALID.length?'พบปัญหา: '+VALID.join(', '):'36/36 จุด ID ไม่ซ้ำ ครบทุกโซน คู่สมมาตรครบ'}</div>
    <button className="btn" onClick=${()=>setPopOpen(false)}>ปิด</button>
   </div>`:null}
   ${present?html`<button className="btn exitp" onClick=${togglePresent}>ออกจากโหมดนำเสนอ (Esc)</button>`:null}
+  ${toast?html`<div className="toast" role="status">${toast}</div>`:null}
+ </div>${present?null:html`<${Foot}/>`}<//>`;
+}
+
+/* =========================================================
+   STUDY MAP
+   ========================================================= */
+const SZ=[['ALL','ทั้งหมด','All zones'],['A','ป่าม่วงฝั่งเรา','Our purple jungle'],['B','ป่าส้มฝั่งเรา','Our orange jungle'],['C','ป่าส้มฝั่งศัตรู','Enemy orange jungle'],['D','ป่าม่วงฝั่งศัตรู','Enemy purple jungle'],['L','เลนซ้าย','Left lane'],['R','เลนขวา','Right lane'],['LM','กลางซ้าย','Left mid'],['RM','กลางขวา','Right mid']];
+const ZRULE={
+ ALL:'3 กฎ: 01 เลนข้าง นับจากบ้านเรา · 02 ในป่า นับจากบ้านเจ้าของป่า (A↔D, B↔C หมุน 180°) · 03 กลางน้ำ นับจากกลางออกไป',
+ L:'กฎข้อ 01 เลนข้าง — นับจากบ้านเราไปบ้านศัตรู L1 คือพุ่มที่ใกล้บ้านเราที่สุด',
+ R:'กฎข้อ 01 เลนข้าง — นับจากบ้านเราไปบ้านศัตรู R1 คือพุ่มที่ใกล้บ้านเราที่สุด (ไม่ใช้การหมุนสมมาตร)',
+ A:'กฎข้อ 02 ในป่า — นับจากบ้านเจ้าของป่า จำเป็นสองชุด A1–A3 และ A4–A6 · คู่สมมาตรคือ D (เลขเดิม)',
+ B:'กฎข้อ 02 ในป่า — นับจากบ้านเจ้าของป่า B1 ถึง B5 · คู่สมมาตรคือ C (เลขเดิม)',
+ C:'กฎข้อ 02 ในป่า — ป่าฝั่งศัตรู นับจากบ้านศัตรู · คู่สมมาตรคือ B (เลขเดิม)',
+ D:'กฎข้อ 02 ในป่า — ป่าฝั่งศัตรู นับจากบ้านศัตรู · คู่สมมาตรคือ A (เลขเดิม)',
+ LM:'กฎข้อ 03 กลางน้ำ — นับจากกลางออกไป LM ติดเลนกลาง LM2 ถัดออกไป · คู่คือ RM และ RM2',
+ RM:'กฎข้อ 03 กลางน้ำ — นับจากกลางออกไป RM ติดเลนกลาง RM2 ถัดออกไป · คู่คือ LM และ LM2'};
+const zoneOf=z=>z==='ALL'?M.map(m=>m.id):ids(z);
+const bushName=m=>ZONE[m.z].th+' จุดที่ '+m.n+((m.z==='LM'||m.z==='RM')?(m.n===1?' (ติดเลนกลาง)':' (ถัดออกไป)'):'');
+async function mapPNG(svg,title){
+ const clone=svg.cloneNode(true);clone.setAttribute('viewBox','0 0 '+W+' '+H);clone.setAttribute('width',W*2);clone.setAttribute('height',H*2);clone.setAttribute('xmlns','http://www.w3.org/2000/svg');
+ clone.querySelectorAll('.cring').forEach(n=>n.remove());
+ const src=new XMLSerializer().serializeToString(clone),url=URL.createObjectURL(new Blob([src],{type:'image/svg+xml;charset=utf-8'}));
+ try{const img=new Image();await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=url});
+  const c=document.createElement('canvas');c.width=W*2;c.height=H*2+180;const g=c.getContext('2d');
+  g.fillStyle='#0B1218';g.fillRect(0,0,c.width,c.height);
+  g.fillStyle='#82C3FF';g.fillRect(60,50,84,84);g.fillStyle='#0B1218';g.font='700 62px "Space Grotesk",Inter,sans-serif';g.textAlign='center';g.fillText('R',102,116);g.textAlign='left';
+  g.fillStyle='#fff';g.font='700 56px "Space Grotesk",Inter,sans-serif';g.fillText('Radalibar',168,100);
+  g.fillStyle='#A1AFBD';g.font='600 28px "Space Grotesk",Inter,sans-serif';g.fillText('TACTICAL TRAINING CENTER · EP.01 Bush Callout System',170,138);
+  g.textAlign='right';g.fillStyle='#fff';g.font='700 40px "Noto Sans Thai","Space Grotesk",sans-serif';g.fillText(title,c.width-60,110);g.textAlign='left';
+  g.drawImage(img,0,180,W*2,H*2);
+  const blob=await toBlob(c);if(!blob)throw new Error('canvas');return{blob,type:'png'};
+ }catch(e){return{blob:new Blob([src],{type:'image/svg+xml'}),type:'svg'}}
+ finally{setTimeout(()=>URL.revokeObjectURL(url),1000)}
+}
+function Study({ms}){
+ const [z,setZ]=useState('ALL');const [lab,setLab]=useState(true);
+ const [cam,setCam]=useState({x:W/2,y:H/2,z:1});
+ const [box,setBox]=useState(null);const [shell,setShell]=useState(null);
+ const [img,setImg]=useState(null);const [toast,flash]=useToast();
+ const camR=useRef(cam);camR.current=cam;
+ const clampCam=c=>{const zz=cl(c.z,1,4),w=W/zz,h=H/zz;return{z:zz,x:cl(c.x,w/2,W-w/2),y:cl(c.y,h/2,H-h/2)}};
+ const zoomAt=(f,px=.5,py=.5)=>setCam(c=>{const w=W/c.z,h=H/c.z,vx=c.x-w/2,vy=c.y-h/2,mx=vx+px*w,my=vy+py*h,z2=cl(c.z*f,1,4),w2=W/z2,h2=H/z2;return clampCam({z:z2,x:mx-px*w2+w2/2,y:my-py*h2+h2/2})});
+ /* wheel + pointer pan/pinch; listeners re-attach when the map element changes */
+ useEffect(()=>{if(!box)return;
+  const pts=new Map();let pinch=null;
+  const rel=e=>{const r=box.getBoundingClientRect();return{r,px:(e.clientX-r.left)/(r.width||1),py:(e.clientY-r.top)/(r.height||1)}};
+  const wheel=e=>{e.preventDefault();const {px,py}=rel(e);zoomAt(e.deltaY<0?1.15:1/1.15,px,py)};
+  const down=e=>{pts.set(e.pointerId,{x:e.clientX,y:e.clientY});try{box.setPointerCapture(e.pointerId)}catch(_){}if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y)}}};
+  const move=e=>{const p=pts.get(e.pointerId);if(!p)return;const r=box.getBoundingClientRect();if(!r.width)return;
+   if(pts.size===1){const dx=e.clientX-p.x,dy=e.clientY-p.y;const c=camR.current;if(c.z>1)setCam(clampCam({z:c.z,x:c.x-dx*(W/c.z)/r.width,y:c.y-dy*(H/c.z)/r.height}))}
+   pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+   if(pts.size===2&&pinch){const [a,b]=[...pts.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch.d>0){zoomAt(d/pinch.d,((a.x+b.x)/2-r.left)/r.width,((a.y+b.y)/2-r.top)/r.height)}pinch.d=d}};
+  const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null};
+  box.addEventListener('wheel',wheel,{passive:false});box.addEventListener('pointerdown',down);box.addEventListener('pointermove',move);
+  ['pointerup','pointercancel','pointerleave'].forEach(n=>box.addEventListener(n,up));
+  return()=>{box.removeEventListener('wheel',wheel);box.removeEventListener('pointerdown',down);box.removeEventListener('pointermove',move);['pointerup','pointercancel','pointerleave'].forEach(n=>box.removeEventListener(n,up))};
+ },[box]);
+ const sel=zoneOf(z);
+ const F=useMemo(()=>{const F=blankF(0);F.cam=cam;F.zl=1;
+  M.forEach(m=>{const s=F.m[m.id],on=z==='ALL'||m.z===z;s.o=on?1:.2;s.lab=lab?1:0;s.blank=lab?0:(on?0:1);s.still=1;if(on&&z!=='ALL'){s.a=.6}});
+  ['A','B','C','D'].forEach(k=>F.zones[k]=z==='ALL'?.45:(k===z?1:0));
+  return F},[z,lab,cam]);
+ const fs=()=>{try{const el=shell;if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return}const r=el&&(el.requestFullscreen||el.webkitRequestFullscreen);if(!r)throw 0;const p=r.call(el);if(p&&p.catch)p.catch(()=>flash('เบราว์เซอร์ไม่อนุญาตโหมดเต็มจอที่นี่'))}catch(e){flash('เบราว์เซอร์ไม่อนุญาตโหมดเต็มจอที่นี่')}};
+ const dl=async()=>{const svg=box&&box.querySelector('svg');if(!svg)return;flash('กำลังสร้างภาพ…');
+  const zn=SZ.find(s=>s[0]===z);const r=await mapPNG(svg,z==='ALL'?'ทุกโซน · 36 จุด':z+' · '+zn[1]+' · '+sel.length+' จุด');
+  const name='radalibar-ep01-map-'+z.toLowerCase()+'.'+r.type;const url=saveBlob(r.blob,name);
+  if(url){if(img)URL.revokeObjectURL(img);setImg(url);flash(r.type==='png'?'ดาวน์โหลดภาพ PNG แล้ว':'เบราว์เซอร์นี้สร้าง PNG ไม่ได้ — บันทึกเป็น SVG แทน')}};
+ const zn=SZ.find(s=>s[0]===z);
+ return html`<div className="train study">
+  <div className="tcol" ref=${setShell}>
+   <div className="tools" role="toolbar" aria-label="เครื่องมือแผนที่">
+    <button className="ib sm" title="ซูมออก" aria-label="ซูมออก" onClick=${()=>zoomAt(1/1.3)}><${Ic} n="minus"/></button>
+    <span className="zl">${Math.round(cam.z*100)}%</span>
+    <button className="ib sm" title="ซูมเข้า" aria-label="ซูมเข้า" onClick=${()=>zoomAt(1.3)}><${Ic} n="plus"/></button>
+    <button className="btn sm" onClick=${()=>setCam({x:W/2,y:H/2,z:1})}>รีเซ็ต</button>
+    <button className=${'btn sm'+(lab?' on':'')} aria-pressed=${lab} onClick=${()=>setLab(!lab)}>ชื่อจุด: ${lab?'เปิด':'ปิด'}</button>
+    <span className="sp"/>
+    <button className="ib sm" title="เต็มจอ" aria-label="เต็มจอ" onClick=${fs}><${Ic} n="fs"/></button>
+    <button className="ib sm" title="ดาวน์โหลดภาพแผนที่" aria-label="ดาวน์โหลดภาพแผนที่" onClick=${dl}><${Ic} n="dl"/></button>
+   </div>
+   <${MapBox} className="smap" boxRef=${setBox}><${MapSVG} F=${F} ms=${ms} live=${false}/><//>
+   <div className="note hint2">ลากเพื่อเลื่อน · หมุนล้อเมาส์หรือใช้สองนิ้วเพื่อซูม</div>
+  </div>
+  <aside className="tside">
+   <div className="zf" role="group" aria-label="เลือกโซน">${SZ.map(([k,th])=>html`<button key=${k} aria-pressed=${z===k} style=${{'--c':k==='ALL'?'#fff':ZONE[k].s}} onClick=${()=>setZ(k)}><b>${k}</b><small>${zoneOf(k).length}</small></button>`)}</div>
+   <div><div className="sn">${z==='ALL'?'ALL · 36 POSITIONS':zn[2].toUpperCase()+' · '+sel.length+' POSITIONS'}</div><div className="st" style=${{color:z==='ALL'?'#fff':ZONE[z].s}}>${z==='ALL'?'ทุกโซน':z+' · '+zn[1]}</div><div className="note">${ZRULE[z]}</div></div>
+   <div className="blist">${sel.map(id=>{const m=MI[id];return html`<div key=${id} className="brow"><span className="chip on" style=${{'--c':ZONE[m.z].s}}>${id}</span><span>${bushName(m)}</span><small>${PARTNER[id]?'คู่ '+PARTNER[id]:''}</small></div>`})}</div>
+   <div className="disc">${DISC}</div>
+  </aside>
+  ${img?html`<${ImgModal} url=${img} title="ภาพแผนที่อ้างอิง" note="ถ้าไฟล์ไม่ถูกดาวน์โหลดอัตโนมัติ คลิกขวาหรือกดค้างที่ภาพเพื่อบันทึก" onClose=${()=>{URL.revokeObjectURL(img);setImg(null)}}/>`:null}
   ${toast?html`<div className="toast" role="status">${toast}</div>`:null}
  </div>`;
 }
@@ -1135,121 +1441,224 @@ function App(){
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const pick=(pool,last)=>{let x,n=0;do{x=pool[Math.random()*pool.length|0]}while(x===last&&pool.length>1&&++n<50);return x};
 const d2=(a,b)=>(a.x-b.x)**2+(a.y-b.y)**2;
+const codeOf=(z,n)=>(z==='LM'||z==='RM')&&n===1?z:z+n;
 function optsP2C(id){const m=MI[id],near=M.filter(x=>x.id!==id).sort((a,b)=>d2(a,m)-d2(b,m)).slice(0,4).map(x=>x.id);
- const pool=shuffle([...new Set([PARTNER[id],...near,...ids(m.z)].filter(x=>x&&x!==id))]);return shuffle([id,...pool.slice(0,3)])}
-const MIRROR_POOL=[...JUNG,...MID];
-function optsMir(id){const c=PARTNER[id],m=MI[id],pz=MI[c].z,n=m.n;
- const cand=shuffle([...['A','B','C','D'].map(l=>l+n),pz+(n-1),pz+(n+1),m.z+(n===1?2:n-1)].filter(x=>MI[x]&&x!==id&&x!==c));
- const out=[...new Set(cand)].slice(0,3);while(out.length<3){const x=pick(MIRROR_POOL);if(x!==id&&x!==c&&!out.includes(x))out.push(x)}
+ const pool=shuffle([...new Set([PARTNER[id],...near,...ids(m.z)].filter(x=>x&&x!==id&&MI[x]))]);return shuffle([id,...pool.slice(0,3)])}
+const MIRROR_POOL=[...JUNG,...MID].filter(id=>PARTNER[id]);
+function optsMir(id){const c=PARTNER[id];if(!c||!MI[c])return null;const m=MI[id],pz=MI[c].z,n=m.n;
+ const cand=shuffle([...['A','B','C','D'].map(l=>codeOf(l,n)),codeOf(pz,n-1),codeOf(pz,n+1),codeOf(m.z,n===1?2:n-1)].filter(x=>MI[x]&&x!==id&&x!==c));
+ const out=[...new Set(cand)].slice(0,3);let g=0;while(out.length<3&&g++<200){const x=pick(MIRROR_POOL);if(x!==id&&x!==c&&!out.includes(x))out.push(x)}
  return shuffle([c,...out])}
 function trainF(fn){const F=blankF(0);M.forEach(m=>{const s=F.m[m.id];s.lab=0;s.blank=1;s.o=.75});fn&&fn(F);return F}
-
-function TrainMap({F,ms,tap}){
- const [ref,sz]=useFit();
- return html`<div className="stage"><div className="wrap" ref=${ref}><div className="box" style=${{width:sz.w,height:sz.h}}>${sz.w?html`<${MapSVG} F=${F} ms=${ms} live=${false} tap=${tap}/>`:null}</div></div></div>`;
+function makeQ(mode,last){const pool=mode==='mir'?MIRROR_POOL:M.map(m=>m.id);const id=pick(pool,last);
+ return{mode,id,opts:mode==='p2c'?optsP2C(id):mode==='mir'?optsMir(id):null,t0:performance.now(),ans:null}}
+const answerOf=q=>q.mode==='mir'?PARTNER[q.id]:q.id;
+function validQ(q){
+ if(!q||!MI[q.id])return false;
+ if(q.mode==='c2p')return true;
+ const want=answerOf(q);if(!want||!MI[want])return false;
+ return Array.isArray(q.opts)&&q.opts.length===4&&q.opts.includes(want)&&q.opts.every(o=>MI[o])&&new Set(q.opts).size===4;
 }
-const MODES=[['p2c','จุด → รหัส','Point to Code'],['c2p','รหัส → จุด','Code to Point'],['mir','หาคู่สมมาตร','Mirror'],['spd','ท้าความเร็ว','Speed']];
+const ModeTabs=({mode,setMode})=>html`<div className="mt" role="group" aria-label="โหมดฝึก">${MODES.map(([k,th,en])=>html`<button key=${k} aria-pressed=${mode===k} onClick=${()=>setMode(k)}>${th}<small>${en}</small></button>`)}</div>`;
+const SfxToggle=()=>html`<button className=${'btn sm sfxb'+(AUD.vol.sm?' off':'')} aria-pressed=${!AUD.vol.sm} onClick=${()=>{AUD.ensure();AUD.setVol('sm',!AUD.vol.sm)}}>เสียงเอฟเฟกต์: ${AUD.vol.sm?'ปิด':'เปิด'}</button>`;
+const Opts=({opts,correct,ans,onPick,disabled})=>html`<div className="opts">${opts.map(o=>html`<button key=${o} className=${'opt'+(ans&&o===correct?' ok':'')+(ans&&ans.x===o&&!ans.ok?' bad':'')} disabled=${disabled} onClick=${()=>onPick(o)}>${o}</button>`)}</div>`;
 
 function Training({ms}){
- const [mode,setMode]=useState('p2c');
- const [q,setQ]=useState(null);const [ans,setAns]=useState(null);const [sc,setSc]=useState({c:0,n:0,streak:0});
- const last=useRef(null);
- const newQ=(md=mode)=>{
-  const pool=md==='mir'?MIRROR_POOL:M.map(m=>m.id);const id=pick(pool,last.current);last.current=id;
-  setQ({id,opts:md==='p2c'?optsP2C(id):md==='mir'?optsMir(id):null});setAns(null);
- };
- useEffect(()=>{if(mode!=='spd'){setSc({c:0,n:0,streak:0});newQ(mode)}},[mode]);
- const correct=q?(mode==='mir'?PARTNER[q.id]:q.id):null;
- const answer=x=>{if(ans||!q)return;const ok=x===correct;AUD.ensure();AUD.sfx(ok?'correct':'wrong');setAns({x,ok});setSc(s=>({c:s.c+(ok?1:0),n:s.n+1,streak:ok?s.streak+1:0}))};
- useEffect(()=>{if(!ans||mode==='spd')return;const h=setTimeout(()=>newQ(),ans.ok?1100:2200);return()=>clearTimeout(h)},[ans]);
-
  useAud();
- const tabs=html`<div className="mt" role="group" aria-label="โหมดฝึก">${MODES.map(([k,th,en])=>html`<button key=${k} aria-pressed=${mode===k} onClick=${()=>{AUD.ensure();setMode(k)}}>${th}<br/><small>${en}</small></button>`)}</div>
-  <button className=${'btn sfxb'+(AUD.vol.sm?' off':'')} aria-pressed=${!AUD.vol.sm} onClick=${()=>{AUD.ensure();AUD.setVol('sm',!AUD.vol.sm)}}>เสียงเอฟเฟกต์: ${AUD.vol.sm?'ปิด':'เปิด'}</button>`;
- if(mode==='spd')return html`<${Speed} ms=${ms} tabs=${tabs}/>`;
-
- let F=trainF(),prompt=null,body=null,tap=null;
- if(q){
-  if(mode==='p2c'){
+ const [st,setSt]=useState(()=>({mode:'p2c',q:makeQ('p2c',null),sc:{c:0,n:0,streak:0}}));
+ /* mode + question change together, in one state update */
+ const setMode=k=>{AUD.ensure();setSt(s=>s.mode===k?s:{mode:k,q:k==='spd'?null:makeQ(k,s.q&&s.q.id),sc:{c:0,n:0,streak:0}})};
+ const next=()=>setSt(s=>s.mode==='spd'?s:{...s,q:makeQ(s.mode,s.q&&s.q.id)});
+ const q=st.q;const ready=st.mode==='spd'||(validQ(q)&&q.mode===st.mode);
+ useEffect(()=>{if(!ready)next()},[ready,q]);
+ useEffect(()=>{if(!q||!q.ans)return;const h=setTimeout(next,q.ans.ok?1100:2200);return()=>clearTimeout(h)},[q]);
+ const answer=x=>{
+  if(!ready||!q||q.ans||!MI[x])return;const want=answerOf(q),ok=x===want;
+  AUD.ensure();AUD.sfx(ok?'correct':'wrong');STATS.answer(q.mode,ok,(performance.now()-q.t0)/1000,q.id);
+  setSt(s=>s.q!==q?s:{...s,q:{...q,ans:{x,ok}},sc:{c:s.sc.c+(ok?1:0),n:s.sc.n+1,streak:ok?s.sc.streak+1:0}});
+ };
+ const tabs=html`<${ModeTabs} mode=${st.mode} setMode=${setMode}/>`;
+ if(st.mode==='spd')return html`<${Speed} ms=${ms} tabs=${tabs}/>`;
+ let F=trainF(),prompt=html`<div className="tq">กำลังเตรียมคำถาม…</div>`,body=null,tap=null;const ans=ready?q.ans:null;const correct=ready?answerOf(q):null;
+ if(ready){
+  if(q.mode==='p2c'){
    F=trainF(F=>{const s=F.m[q.id];s.a=1;s.o=1;s.mk='tgt';if(ans){s.lab=1;s.blank=0;s.mk=ans.ok?'ok':'bad'}});
    prompt=html`<div className="tq">ตำแหน่งนี้มีรหัสว่าอะไร?</div>`;
-   body=html`<div className="opts">${q.opts.map(o=>html`<button key=${o} className=${'opt'+(ans&&o===correct?' ok':'')+(ans&&ans.x===o&&!ans.ok?' bad':'')} onClick=${()=>answer(o)}>${o}</button>`)}</div>`;
-  }else if(mode==='c2p'){
-   F=trainF(F=>{if(ans){const s=F.m[q.id];s.lab=1;s.blank=0;s.a=1;s.mk='ok';if(!ans.ok){const b=F.m[ans.x];b.lab=1;b.blank=0;b.mk='bad'}}});
-   prompt=html`<div className="tq">ค้นหา <b>${q.id}</b></div><div className="note">แตะวงกลมบนแผนที่ให้ตรงตำแหน่ง</div>`;
+   body=html`<${Opts} opts=${q.opts} correct=${correct} ans=${ans} onPick=${answer} disabled=${!!ans}/>`;
+  }else if(q.mode==='c2p'){
+   F=trainF(F=>{if(ans){const s=F.m[q.id];s.lab=1;s.blank=0;s.a=1;s.mk='ok';if(!ans.ok&&F.m[ans.x]){const b=F.m[ans.x];b.lab=1;b.blank=0;b.mk='bad'}}});
+   prompt=html`<div className="tq">ค้นหา <b>${q.id}</b></div>`;
+   body=html`<div className="note tapn">แตะวงกลมบนแผนที่ให้ตรงตำแหน่งของ ${q.id}</div>`;
    tap=ans?null:answer;
   }else{
    F=trainF(F=>{const s=F.m[q.id];s.lab=1;s.blank=0;s.a=1;s.o=1;if(ans){const p=F.m[correct];p.lab=1;p.blank=0;p.a=1;p.mk='ok';F.segs.push({a:P(q.id),b:P(correct),t0:-1,t1:0,col:'#fff',o:.9,w:3,c:curveCtl(MI[q.id],MI[correct])});F.center=1}});
-   prompt=html`<div className="tq">ตำแหน่งคู่สมมาตรของ <b>${q.id}</b> คืออะไร?</div><div className="note">A ↔ D · B ↔ C · LM ↔ RM (หมุน 180° รอบกลางแผนที่)</div>`;
-   body=html`<div className="opts">${q.opts.map(o=>html`<button key=${o} className=${'opt'+(ans&&o===correct?' ok':'')+(ans&&ans.x===o&&!ans.ok?' bad':'')} onClick=${()=>answer(o)}>${o}</button>`)}</div>`;
+   prompt=html`<div className="tq">คู่สมมาตรของ <b>${q.id}</b> คืออะไร?</div><div className="note">A ↔ D · B ↔ C · LM ↔ RM · LM2 ↔ RM2</div>`;
+   body=html`<${Opts} opts=${q.opts} correct=${correct} ans=${ans} onPick=${answer} disabled=${!!ans}/>`;
   }
  }
- const fb=ans?html`<div className=${'fb '+(ans.ok?'ok':'bad')}>${ans.ok?'ถูกต้อง!':'ยังไม่ใช่ — คำตอบคือ '+correct}</div>`:html`<div className="fb"> </div>`;
- return html`<div className="train"><${TrainMap} F=${F} ms=${ms} tap=${tap}/>
-  <aside>${tabs}${prompt}${body}${fb}
+ const sc=st.sc;
+ return html`<div className="train">
+  <div className="tcol">${tabs}
+   <div className="qhead"><span>ข้อ ${sc.n+(ans?0:1)}</span><span>${MODEN[st.mode][1]} · ${MODEN[st.mode][2]}</span></div>
+   <div className="qbox">${prompt}</div>
+   <${MapBox} className="tmap"><${MapSVG} F=${F} ms=${ms} live=${false} tap=${tap}/><//>
+  </div>
+  <aside className="tside">
+   ${body}
+   <div className=${'fb '+(ans?(ans.ok?'ok':'bad'):'')}>${ans?(ans.ok?'ถูกต้อง!':'ยังไม่ใช่ — คำตอบคือ '+correct):'\u00a0'}</div>
    <div className="score"><div><b>${sc.c}/${sc.n}</b>ถูก</div><div><b>${sc.n?Math.round(sc.c/sc.n*100):0}%</b>ความแม่นยำ</div><div><b>${sc.streak}</b>ติดต่อกัน</div></div>
-   <button className="btn" onClick=${()=>newQ()}>ข้ามข้อนี้</button>
-   <div className="disc">โปรเจกต์ฝึกซ้อมที่แฟนเกมทำขึ้นเอง (unofficial fan-made) ไม่มีส่วนเกี่ยวข้องกับ Moonton, MLBB หรือ MPL · ระบบคอลเอาต์นี้ออกแบบขึ้นเพื่อการสื่อสารภายในทีม ไม่ใช่มาตรฐานทางการ</div>
+   <div className="row2"><button className="btn" onClick=${next}>ข้ามข้อนี้</button><${SfxToggle}/></div>
+   <div className="disc">${DISC}</div>
   </aside></div>`;
 }
 
-const QT=[['p2c','จุด → รหัส','Point to Code'],['c2p','รหัส → จุด','Code to Point'],['mix','สุ่มทั้งสองแบบ','Mixed Mode']];
-const CFG_KEY='mlbbEp01.speedCfg';
+/* ---------- Speed Challenge ---------- */
+const CFG_KEY='radalibar.ep01.speedCfg';
 function Speed({ms,tabs}){
- const cfg0=useMemo(()=>{const c=lsGet(CFG_KEY)||{};return{qt:['p2c','c2p','mix'].includes(c.qt)?c.qt:'p2c',lim:[2,3,5].includes(c.lim)?c.lim:2}},[]);
- const [lim,setLim]=useState(cfg0.lim);
- const [qt,setQt]=useState(cfg0.qt);
+ const cfg0=useMemo(()=>{const c=lsGet(CFG_KEY)||lsGet('mlbbEp01.speedCfg')||{};return{qt:QTN[c.qt]?c.qt:'p2c',lim:LIMS.includes(c.lim)?c.lim:2}},[]);
+ const [lim,setLim]=useState(cfg0.lim);const [qt,setQt]=useState(cfg0.qt);
  useEffect(()=>{lsSet(CFG_KEY,{qt,lim})},[qt,lim]);
- const [ph,setPh]=useState('ready');
- const [qs,setQs]=useState([]);const [i,setI]=useState(0);
- const [res,setRes]=useState([]);const [rem,setRem]=useState(1);const [fb,setFb]=useState(null);
- const [pb,setPb]=useState(null);const [newBest,setNewBest]=useState(false);
- const R=useRef({q0:0,fb0:0});
- const pbKey='mlbbEp01.speedPB.'+qt+'.'+lim;
- /* V1.0 stored mixed-format bests as speedPB.<lim>; carry them over to Mixed Mode */
- useEffect(()=>{let v=lsGet(pbKey);if(!v&&qt==='mix'){v=lsGet('mlbbEp01.speedPB.'+lim);if(v)lsSet(pbKey,v)}setPb(v)},[qt,lim]);
- const qtName=QT.find(x=>x[0]===qt);
- const start=()=>{
+ const stats=useStats();
+ const [run,setRun]=useState({ph:'ready',qs:[],i:0,res:[],fb:null,best:false,qt,lim});
+ const [rem,setRem]=useState(1);
+ const R=useRef({q0:0,fb0:0,sec:0,lock:false,done:false});
+ const runR=useRef(run);runR.current=run;
+ const pb=stats.pb[qt+'.'+lim];
+ const start=()=>{AUD.ensure();
   const locs=shuffle(M.map(m=>m.id)).slice(0,10);
   const types=qt==='mix'?shuffle([...Array(5).fill('p2c'),...Array(5).fill('c2p')]):Array(10).fill(qt);
-  const list=locs.map((id,k)=>({id,type:types[k],opts:types[k]==='p2c'?optsP2C(id):null}));
-  AUD.ensure();setQs(list);setI(0);setRes([]);setFb(null);setNewBest(false);setRem(1);R.current.q0=performance.now();R.current.sec=lim;setPh('run');
+  const qs=locs.map((id,k)=>({id,type:types[k],opts:types[k]==='p2c'?optsP2C(id):null}));
+  Object.assign(R.current,{q0:performance.now(),sec:lim,lock:false,done:false});setRem(1);
+  setRun({ph:'run',qs,i:0,res:[],fb:null,best:false,qt,lim});
  };
- const answer=x=>{if(ph!=='run'||fb)return;const q=qs[i],tm=Math.min(lim,(performance.now()-R.current.q0)/1000),ok=x===q.id;
-  AUD.sfx(ok?'correct':'wrong');setRes(r=>[...r,{id:q.id,ok,tm:x==null?lim:tm,x}]);setFb({x,ok});R.current.fb0=performance.now()};
- /* one controlled rAF loop for the countdown */
- useEffect(()=>{if(ph!=='run')return;let id;const loop=now=>{
-   if(!fb){const e=(now-R.current.q0)/1000;setRem(Math.max(0,1-e/lim));const sl=Math.ceil(lim-e);if(sl<R.current.sec){R.current.sec=sl;if(sl>0)AUD.sfx('tick')}if(e>=lim){answer(null);}}
-   else if(now-R.current.fb0>550){if(i>=9){setPh('done')}else{setI(i+1);setFb(null);setRem(1);R.current.q0=performance.now();R.current.sec=lim}}
-   id=requestAnimationFrame(loop)};id=requestAnimationFrame(loop);return()=>cancelAnimationFrame(id)},[ph,fb,i,lim]);
- const c=res.filter(r=>r.ok).length,acc=res.length?Math.round(c/res.length*100):0,avg=res.length?res.reduce((a,r)=>a+r.tm,0)/res.length:0;
- useEffect(()=>{if(ph!=='done')return;const cur={acc,avg:+avg.toFixed(2),c};const old=lsGet(pbKey);
-  if(!old||cur.acc>old.acc||(cur.acc===old.acc&&cur.avg<old.avg)){lsSet(pbKey,cur);setPb(cur);setNewBest(!!old||cur.c>0)}},[ph]);
- const q=qs[i];let F,tap=null,prompt=null,body=null;
- if(ph==='run'&&q){
+ const exit=()=>{R.current.lock=true;setRun(r=>({...r,ph:'ready',fb:null}))};
+ const answer=x=>{const r=runR.current;if(r.ph!=='run'||r.fb||R.current.lock)return;const q=r.qs[r.i];if(!q)return;
+  if(x!=null&&!MI[x])return;R.current.lock=true;
+  const tm=Math.min(r.lim,(performance.now()-R.current.q0)/1000),ok=x===q.id;
+  AUD.sfx(ok?'correct':'wrong');STATS.answer('spd',ok,x==null?r.lim:tm,q.id);
+  R.current.fb0=performance.now();
+  setRun(s=>s!==r?s:{...s,res:[...s.res,{id:q.id,ok,tm:x==null?s.lim:tm,x}],fb:{x,ok}});
+ };
+ const finish=r=>{if(R.current.done)return;R.current.done=true;
+  const c=r.res.filter(x=>x.ok).length,acc=Math.round(c/r.res.length*100),avg=+(r.res.reduce((a,x)=>a+x.tm,0)/r.res.length).toFixed(2);
+  const best=STATS.challenge({qt:r.qt,lim:r.lim,c,acc,avg,wrong:r.res.filter(x=>!x.ok).map(x=>x.id)});
+  setRun(s=>({...s,ph:'done',fb:null,best,sum:{c,acc,avg}}));
+ };
+ /* one controlled rAF loop for the countdown; cancelled on every state change and unmount */
+ useEffect(()=>{if(run.ph!=='run')return;let id,alive=true;const loop=now=>{if(!alive)return;const r=runR.current;
+   if(!r.fb){const e=(now-R.current.q0)/1000;setRem(Math.max(0,1-e/r.lim));const sl=Math.ceil(r.lim-e);if(sl<R.current.sec){R.current.sec=sl;if(sl>0)AUD.sfx('tick')}if(e>=r.lim){answer(null)}}
+   else if(now-R.current.fb0>550){if(r.i>=r.qs.length-1){finish(r);return}
+    Object.assign(R.current,{q0:performance.now(),sec:r.lim,lock:false});setRem(1);setRun(s=>s!==r?s:{...s,i:s.i+1,fb:null})}
+   id=requestAnimationFrame(loop)};id=requestAnimationFrame(loop);return()=>{alive=false;cancelAnimationFrame(id)}},[run.ph,run.fb,run.i]);
+ const q=run.ph==='run'?run.qs[run.i]:null,fb=run.fb;let F,tap=null,prompt=null,body=null;
+ if(q){
   if(q.type==='p2c'){F=trainF(F=>{const s=F.m[q.id];s.a=1;s.o=1;s.mk='tgt';if(fb){s.lab=1;s.blank=0;s.mk=fb.ok?'ok':'bad'}});
    prompt=html`<div className="tq">ตำแหน่งนี้มีรหัสว่าอะไร?</div>`;
-   body=html`<div className="opts">${q.opts.map(o=>html`<button key=${o} className=${'opt'+(fb&&o===q.id?' ok':'')+(fb&&fb.x===o&&!fb.ok?' bad':'')} onClick=${()=>answer(o)}>${o}</button>`)}</div>`}
-  else{F=trainF(F=>{if(fb){const s=F.m[q.id];s.lab=1;s.blank=0;s.a=1;s.mk='ok';if(fb.x&&!fb.ok){const b=F.m[fb.x];b.lab=1;b.blank=0;b.mk='bad'}}});
-   prompt=html`<div className="tq">ค้นหา <b>${q.id}</b></div>`;tap=fb?null:answer}
- }else if(ph==='done'){
-  const wrong=res.filter(r=>!r.ok).map(r=>r.id);
+   body=Array.isArray(q.opts)?html`<${Opts} opts=${q.opts} correct=${q.id} ans=${fb} onPick=${answer} disabled=${!!fb}/>`:null}
+  else{F=trainF(F=>{if(fb){const s=F.m[q.id];s.lab=1;s.blank=0;s.a=1;s.mk='ok';if(fb.x&&!fb.ok&&F.m[fb.x]){const b=F.m[fb.x];b.lab=1;b.blank=0;b.mk='bad'}}});
+   prompt=html`<div className="tq">ค้นหา <b>${q.id}</b></div>`;body=html`<div className="note tapn">แตะวงกลมบนแผนที่</div>`;tap=fb?null:answer}
+ }else if(run.ph==='done'){
+  const wrong=run.res.filter(r=>!r.ok).map(r=>r.id);
   F=trainF(F=>{M.forEach(m=>{const s=F.m[m.id];s.lab=1;s.blank=0;s.o=.35});wrong.forEach(id=>{const s=F.m[id];s.o=1;s.mk='bad';s.a=1})});
  }else F=trainF(F=>M.forEach(m=>{const s=F.m[m.id];s.lab=1;s.blank=0;s.o=.6}));
- return html`<div className="train"><${TrainMap} F=${F} ms=${ms} tap=${tap}/>
-  <aside>${tabs}
-   ${ph==='ready'?html`<div className="tq">ท้าความเร็ว 10 ข้อ</div><div className="gl">รูปแบบคำถาม (Question Type)</div><div className="seg qt">${QT.map(([k,th,en])=>html`<button key=${k} aria-pressed=${qt===k} onClick=${()=>setQt(k)}>${th}<small>${en}</small></button>`)}</div>
-    <div className="gl">เวลาต่อข้อ</div><div className="seg">${[2,3,5].map(s=>html`<button key=${s} aria-pressed=${lim===s} onClick=${()=>setLim(s)}>${s} วินาที</button>`)}</div>
-    <div className="sum"><small>สรุปการท้า</small><b>${qtName[1]} · ${lim} วินาที/ข้อ · 10 ข้อ</b><span>${qt==='mix'?'สุ่มตำแหน่ง ไม่ซ้ำกัน · จุด → รหัส 5 ข้อ + รหัส → จุด 5 ข้อ สลับลำดับ':'สุ่มตำแหน่ง ไม่ซ้ำกัน · ทุกข้อเป็นแบบ '+qtName[1]}</span><span>สถิติดีที่สุด: ${pb?`${pb.acc}% · เฉลี่ย ${pb.avg.toFixed(2)} วิ`:'ยังไม่มี'}</span></div>
-    <button className="btn pri" onClick=${start}>เริ่มเลย</button>`:null}
-   ${ph==='run'&&q?html`<div className="sn">ข้อ ${i+1} / 10 · ${qtName[2]} · ${lim} วินาที</div><div className="tbar"><div style=${{width:(rem*100)+'%'}}/></div>${prompt}${body}
-    <div className=${'fb '+(fb?(fb.ok?'ok':'bad'):'')}>${fb?(fb.ok?'ถูกต้อง!':fb.x==null?'หมดเวลา — '+q.id:'ไม่ใช่ — '+q.id):' '}</div>`:null}
-   ${ph==='done'?html`<div className="tq">${newBest?'สถิติใหม่!':'ผลการท้าความเร็ว'}</div>
-    <div className="res"><div><small>ตอบถูก</small><b>${c}</b></div><div><small>ตอบผิด / หมดเวลา</small><b>${res.length-c}</b></div><div><small>ความแม่นยำ</small><b>${acc}%</b></div><div><small>เวลาตอบเฉลี่ย</small><b>${avg.toFixed(2)} วิ</b></div></div>
-    <div className="grp"><div className="gl">ตำแหน่งที่ตอบผิด</div>${res.some(r=>!r.ok)?html`<div className="chips">${res.filter(r=>!r.ok).map((r,k)=>html`<${Chip} key=${k} id=${r.id} a=${1}/>`)}</div>`:html`<div className="note">ไม่มี — เยี่ยมมาก</div>`}</div>
-    <div className="note">สถิติดีที่สุด (${qtName[1]} · ${lim} วิ): ${pb?`${pb.acc}% · เฉลี่ย ${pb.avg.toFixed(2)} วิ`:'บันทึกไม่ได้ในเบราว์เซอร์นี้'}</div>
-    <button className="btn pri" onClick=${start}>ลองอีกครั้ง</button><button className="btn" onClick=${()=>setPh('ready')}>เปลี่ยนรูปแบบ / เวลา</button>`:null}
+ const qtName=QTN[run.ph==='ready'?qt:run.qt];
+ return html`<div className=${'train'+(run.ph==='run'?' running':'')}>
+  <div className="tcol">
+   ${run.ph==='run'?html`<div className="qhead"><span>ข้อ ${run.i+1} / ${run.qs.length}</span><span>${qtName[2]} · ${run.lim} วิ</span><span className="sp"/><button className="btn sm" onClick=${start}>เริ่มใหม่</button><button className="btn sm" onClick=${exit}>ออก</button></div>
+    <div className="qbox">${prompt}</div><div className="tbar" role="progressbar" aria-label="เวลาที่เหลือ" aria-valuemin="0" aria-valuemax="100" aria-valuenow=${Math.round(rem*100)}><div style=${{width:(rem*100)+'%'}}/></div>`
+   :html`${tabs}<div className="qhead"><span>ท้าความเร็ว · Speed Challenge</span></div><div className="qbox"><div className="tq">${run.ph==='done'?(run.best?'สถิติใหม่!':'ผลการท้าความเร็ว'):'10 ข้อ ตอบให้ทันเวลา'}</div></div>`}
+   <${MapBox} className="tmap"><${MapSVG} F=${F} ms=${ms} live=${false} tap=${tap}/><//>
+  </div>
+  <aside className="tside">
+   ${run.ph==='ready'?html`
+    <div className="gl">รูปแบบคำถาม (Question Type)</div><div className="seg qt">${QT.map(([k,th,en])=>html`<button key=${k} aria-pressed=${qt===k} onClick=${()=>setQt(k)}>${th}<small>${en}</small></button>`)}</div>
+    <div className="gl">เวลาต่อข้อ</div><div className="seg">${LIMS.map(s=>html`<button key=${s} aria-pressed=${lim===s} onClick=${()=>setLim(s)}>${s} วินาที</button>`)}</div>
+    <div className="sum"><small>สรุปการท้า</small><b>${QTN[qt][1]} · ${lim} วินาที/ข้อ · 10 ข้อ</b><span>${qt==='mix'?'สุ่มตำแหน่ง ไม่ซ้ำกัน · จุด → รหัส 5 ข้อ + รหัส → จุด 5 ข้อ สลับลำดับ':'สุ่มตำแหน่ง ไม่ซ้ำกัน · ทุกข้อเป็นแบบ '+QTN[qt][1]}</span><span>สถิติดีที่สุด: ${pb?`${pb.c}/10 · ${pb.acc}% · เฉลี่ย ${(+pb.avg).toFixed(2)} วิ · ${fmtDate(pb.date)}`:'ยังไม่มี'}</span></div>
+    <button className="btn pri" onClick=${start}>เริ่มเลย</button><${SfxToggle}/>`:null}
+   ${run.ph==='run'?html`${body}<div className=${'fb '+(fb?(fb.ok?'ok':'bad'):'')}>${fb?(fb.ok?'ถูกต้อง!':fb.x==null?'หมดเวลา — '+q.id:'ไม่ใช่ — '+q.id):'\u00a0'}</div>`:null}
+   ${run.ph==='done'&&run.sum?html`<${ResultCard} run=${run} pb=${stats.pb[run.qt+'.'+run.lim]}/>
+    <div className="grp"><div className="gl">ตำแหน่งที่ตอบผิด</div>${run.res.some(r=>!r.ok)?html`<div className="chips">${run.res.filter(r=>!r.ok).map((r,k)=>html`<${Chip} key=${k} id=${r.id} a=${1}/>`)}</div>`:html`<div className="note">ไม่มี — เยี่ยมมาก</div>`}</div>
+    <div className="row2"><button className="btn pri" onClick=${start}>ลองอีกครั้ง</button><button className="btn" onClick=${()=>setRun(r=>({...r,ph:'ready'}))}>เปลี่ยนรูปแบบ / เวลา</button></div>`:null}
   </aside></div>`;
+}
+
+/* ---------- shareable result card ---------- */
+function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+async function drawCard(d){
+ try{if(document.fonts&&document.fonts.load)await Promise.all(['700 60px "Space Grotesk"','600 30px "Noto Sans Thai"','700 30px "Noto Sans Thai"'].map(f=>document.fonts.load(f).catch(()=>{})))}catch(e){}
+ const c=document.createElement('canvas');c.width=c.height=1080;const g=c.getContext('2d');
+ g.fillStyle='#0B1218';g.fillRect(0,0,1080,1080);
+ const sx=.4,ox=1080-W*sx-56,oy=210;g.save();g.globalAlpha=.9;rr(g,ox-14,oy-14,W*sx+28,H*sx+28,24);g.fillStyle='#172E2C';g.fill();g.restore();
+ g.save();g.translate(ox,oy);g.scale(sx,sx);g.lineCap='round';g.strokeStyle='rgba(58,80,79,.9)';g.lineWidth=66;rr(g,88,151,1068,876,175);g.stroke();g.lineWidth=46;g.beginPath();g.moveTo(153,953);g.lineTo(1068,215);g.stroke();g.strokeStyle='rgba(34,108,126,.9)';g.lineWidth=68;g.beginPath();g.moveTo(163,204);g.lineTo(1068,966);g.stroke();
+ [['our','#82C3FF','#1F5B8F'],['enemy','#FF9696','#9B3442']].forEach(([k,c,f])=>{g.beginPath();g.arc(BASES[k].x,BASES[k].y,58,0,Math.PI*2);g.fillStyle=f;g.fill();g.lineWidth=6;g.strokeStyle=c;g.stroke()});g.restore();
+ M.forEach(m=>{g.beginPath();g.arc(ox+m.x*sx,oy+m.y*sx,10,0,Math.PI*2);const bad=d.wrong.includes(m.id);g.fillStyle=bad?'#3D1820':ZONE[m.z].f;g.fill();g.lineWidth=3;g.strokeStyle=bad?'#FF5A6A':ZONE[m.z].s;g.stroke()});
+ rr(g,72,72,96,96,18);g.fillStyle='#82C3FF';g.fill();g.fillStyle='#0B1218';g.font='700 66px "Space Grotesk",Inter,sans-serif';g.textAlign='center';g.fillText('R',120,145);g.textAlign='left';
+ g.fillStyle='#fff';g.font='700 58px "Space Grotesk",Inter,sans-serif';g.fillText('Radalibar',194,122);
+ g.fillStyle='#A1AFBD';g.font='600 24px "Space Grotesk",Inter,sans-serif';g.fillText('TACTICAL TRAINING CENTER',196,160);
+ g.fillStyle='#B1E9FF';g.font='700 32px "Space Grotesk",Inter,sans-serif';g.fillText('EP.01 — Bush Callout System',72,640);
+ g.fillStyle='#A1AFBD';g.font='600 28px "Noto Sans Thai","Space Grotesk",sans-serif';g.fillText('Speed Challenge · '+d.qtTh+' · '+d.lim+' วินาที/ข้อ',72,684);
+ g.fillStyle='#fff';g.font='700 168px "Space Grotesk",Inter,sans-serif';g.fillText(d.c+'/10',64,390);
+ g.fillStyle='#A1AFBD';g.font='600 28px "Noto Sans Thai",sans-serif';g.fillText('คะแนน · SCORE',72,448);
+ const stat=(x,label,val)=>{g.fillStyle='#A1AFBD';g.font='600 26px "Noto Sans Thai",sans-serif';g.fillText(label,x,780);g.fillStyle='#fff';g.font='700 64px "Space Grotesk",Inter,sans-serif';g.fillText(val,x,850)};
+ stat(72,'ความแม่นยำ',d.acc+'%');stat(400,'เวลาตอบเฉลี่ย',d.avg.toFixed(2)+'s');
+ if(d.best){g.font='700 28px "Noto Sans Thai","Space Grotesk",sans-serif';const bw=g.measureText('สถิติใหม่ · PERSONAL BEST').width+48;rr(g,72,494,bw,64,32);g.fillStyle='#FFDB7B';g.fill();g.fillStyle='#0B1218';g.fillText('สถิติใหม่ · PERSONAL BEST',96,537)}
+ g.fillStyle='#24333E';g.fillRect(72,920,936,2);
+ g.fillStyle='#fff';g.font='700 30px "Space Grotesk",Inter,sans-serif';g.fillText("Don't just play. Train to compete.",72,976);
+ g.fillStyle='#A1AFBD';g.font='500 24px "Space Grotesk",Inter,sans-serif';g.fillText(SITE_URL.replace('https://',''),72,1020);
+ g.textAlign='right';g.fillText('By Rada_Ozaka',1008,1020);g.textAlign='left';
+ return c;
+}
+function ResultCard({run,pb}){
+ const [img,setImg]=useState(null);const [toast,flash]=useToast();
+ const d={c:run.sum.c,acc:run.sum.acc,avg:run.sum.avg,qt:run.qt,qtTh:QTN[run.qt][1],qtEn:QTN[run.qt][2],lim:run.lim,best:run.best,wrong:run.res.filter(r=>!r.ok).map(r=>r.id)};
+ const text=`Radalibar — EP.01 Bush Callout System\nSpeed Challenge · ${d.qtEn} · ${d.lim}s\nคะแนน ${d.c}/10 · แม่นยำ ${d.acc}% · เฉลี่ย ${d.avg.toFixed(2)} วิ${d.best?' · สถิติใหม่!':''}\nDon't just play. Train to compete.\n${SITE_URL}`;
+ const copy=async()=>{const ok=await copyText(text);flash(ok?'คัดลอกผลลัพธ์แล้ว':'คัดลอกไม่ได้ — เลือกข้อความด้านล่างแล้วคัดลอกเอง')};
+ const download=async()=>{try{const c=await drawCard(d);const b=await toBlob(c);if(!b)throw 0;const url=saveBlob(b,'radalibar-ep01-speed-'+d.c+'of10.png');if(url){if(img)URL.revokeObjectURL(img);setImg(url)}}catch(e){flash('สร้างภาพไม่สำเร็จในเบราว์เซอร์นี้')}};
+ const share=async()=>{try{
+   if(navigator.share){let files=null;try{const c=await drawCard(d);const b=await toBlob(c);if(b&&window.File){const f=new File([b],'radalibar-ep01-result.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))files=[f]}}catch(e){}
+    await navigator.share(files?{files,title:'Radalibar',text}:{title:'Radalibar — EP.01',text,url:SITE_URL});return}
+   const ok=await copyText(text);flash(ok?'เบราว์เซอร์นี้ไม่มีเมนูแชร์ — คัดลอกข้อความไว้ให้แล้ว':'เบราว์เซอร์นี้แชร์ไม่ได้ ใช้ปุ่มดาวน์โหลดภาพแทน')
+  }catch(e){if(!(e&&e.name==='AbortError'))flash('แชร์ไม่สำเร็จ — ลองดาวน์โหลดภาพหรือคัดลอกข้อความแทน')}};
+ return html`<div className="rcard">
+  <div className="rc-top"><span className="logo sm" aria-hidden="true">R</span><div><b>Radalibar</b><small>TACTICAL TRAINING CENTER</small></div>${d.best?html`<span className="pbtag">สถิติใหม่</span>`:null}</div>
+  <div className="rc-ep">EP.01 — Bush Callout System</div>
+  <div className="rc-score">${d.c}<span>/10</span></div>
+  <div className="rc-grid"><div><small>ความแม่นยำ</small><b>${d.acc}%</b></div><div><small>เวลาตอบเฉลี่ย</small><b>${d.avg.toFixed(2)} วิ</b></div><div><small>รูปแบบคำถาม</small><b>${d.qtTh}</b></div><div><small>เวลาต่อข้อ</small><b>${d.lim} วินาที</b></div></div>
+  <div className="rc-url">${SITE_URL.replace('https://','')}</div>
+  <div className="rc-act"><button className="btn pri sm" onClick=${share}><${Ic} n="share"/>แชร์</button><button className="btn sm" onClick=${download}><${Ic} n="dl"/>PNG 1080</button><button className="btn sm" onClick=${copy}><${Ic} n="copy"/>คัดลอก</button></div>
+  <div className="note">สถิติดีที่สุดของชุดนี้: ${pb?`${pb.c}/10 · เฉลี่ย ${(+pb.avg).toFixed(2)} วิ · ${fmtDate(pb.date)}`:'—'}</div>
+  ${img?html`<${ImgModal} url=${img} title="การ์ดผลลัพธ์ 1080 × 1080" note="ถ้าไฟล์ไม่ถูกดาวน์โหลดอัตโนมัติ คลิกขวาหรือกดค้างที่ภาพเพื่อบันทึก" onClose=${()=>{URL.revokeObjectURL(img);setImg(null)}}/>`:null}
+  ${toast?html`<div className="toast" role="status">${toast}</div>`:null}
+ </div>`;
+}
+
+/* =========================================================
+   STATISTICS PAGE
+   ========================================================= */
+function StatsPage({onTrain}){
+ const s=useStats();const [ask,setAsk]=useState(false);
+ const acc=s.n?Math.round(s.c/s.n*100):0,avg=s.tN?(s.tSum/s.tN).toFixed(2)+' วิ':'—';
+ let best=null,bestK=null;for(const k in s.pb){if(STATS.better(s.pb[k],best)){best=s.pb[k];bestK=k}}
+ const tiles=[['ตอบทั้งหมด',s.n],['ตอบถูก',s.c],['ตอบผิด',s.n-s.c],['ความแม่นยำ',acc+'%'],['สตรีคปัจจุบัน',s.cur],['สตรีคสูงสุด',s.best],['ท้าความเร็วสำเร็จ',s.ch],['เวลาตอบเฉลี่ย',avg]];
+ const miss=Object.entries(s.miss).sort((a,b)=>b[1]-a[1]).slice(0,10);
+ return html`<div className="statspage"><div className="sp-in">
+  <div className="sp-h"><div><div className="sn">EP.01 · STATISTICS</div><div className="st">สถิติของฉัน</div><div className="note">เก็บไว้ในเบราว์เซอร์นี้เท่านั้น ไม่ต้องมีบัญชี</div></div><button className="btn pri" onClick=${onTrain}>ไปฝึกต่อ</button></div>
+  <div className="tiles">${tiles.map(([l,v])=>html`<div key=${l}><small>${l}</small><b>${v}</b></div>`)}
+   <div className="wide"><small>คะแนนท้าความเร็วดีที่สุด</small><b>${best?best.c+'/10':'—'}</b><span>${best?`${QTN[bestK.split('.')[0]][1]} · ${bestK.split('.')[1]} วิ · เฉลี่ย ${(+best.avg).toFixed(2)} วิ · ${fmtDate(best.date)}`:'ยังไม่มี'}</span></div></div>
+  <h3>สถิติดีที่สุด · Speed Challenge (9 ชุด)</h3>
+  <div className="scroll"><table className="pbt"><thead><tr><th>รูปแบบคำถาม</th>${LIMS.map(l=>html`<th key=${l}>${l} วินาที</th>`)}</tr></thead><tbody>
+   ${QT.map(([k,th,en])=>html`<tr key=${k}><th>${th}<small>${en}</small></th>${LIMS.map(l=>{const r=s.pb[k+'.'+l];return html`<td key=${l}>${r?html`<b>${r.c}/10</b><span>${r.acc}% · ${(+r.avg).toFixed(2)} วิ</span><small>${fmtDate(r.date)}</small>`:html`<span className="na">—</span>`}</td>`})}</tr>`)}
+  </tbody></table></div>
+  <div className="note">จัดอันดับจากจำนวนข้อที่ถูกก่อน ถ้าเท่ากัน เวลาเฉลี่ยที่เร็วกว่าชนะ</div>
+  <h3>ตามโหมดฝึก</h3>
+  <div className="bym">${MODES.map(([k,th,en])=>{const m=s.modes[k]||{n:0,c:0},a=m.n?Math.round(m.c/m.n*100):0;return html`<div key=${k} className="bm"><span>${th}<small>${en}</small></span><div className="bar"><div style=${{width:a+'%'}}/></div><b>${a}%</b><small>${m.c}/${m.n} ข้อ</small></div>`})}</div>
+  <h3>การท้าความเร็วล่าสุด</h3>
+  ${s.sessions.length?html`<div className="scroll"><table className="sess"><thead><tr><th>วันที่</th><th>รูปแบบ</th><th>เวลา</th><th>คะแนน</th><th>แม่นยำ</th><th>เฉลี่ย</th></tr></thead><tbody>${s.sessions.slice(0,10).map((x,i)=>html`<tr key=${i}><td>${fmtDate(x.date)}</td><td>${QTN[x.qt]?QTN[x.qt][1]:x.qt}</td><td>${x.lim} วิ</td><td><b>${x.c}/10</b>${x.pb?html` <span className="pbtag sm">PB</span>`:null}</td><td>${x.acc}%</td><td>${(+x.avg).toFixed(2)} วิ</td></tr>`)}</tbody></table></div>`:html`<div className="note">ยังไม่มี — ลองท้าความเร็วในแท็บฝึกจำ</div>`}
+  <h3>ตำแหน่งที่พลาดบ่อย</h3>
+  ${miss.length?html`<div className="chips">${miss.map(([id,n])=>html`<span key=${id} className="chip on" style=${{'--c':ZONE[MI[id].z].s}}>${id} × ${n}</span>`)}</div>`:html`<div className="note">ยังไม่มีข้อมูล</div>`}
+  <h3>รีเซ็ตสถิติ</h3>
+  ${ask?html`<div className="confirm" role="alertdialog" aria-label="ยืนยันการลบ"><div>ลบสถิติทั้งหมดของ EP.01 ในเบราว์เซอร์นี้? ย้อนกลับไม่ได้</div><div className="row2"><button className="btn danger" onClick=${()=>{STATS.reset();setAsk(false)}}>ลบทั้งหมด</button><button className="btn" onClick=${()=>setAsk(false)}>ยกเลิก</button></div></div>`:html`<button className="btn" onClick=${()=>setAsk(true)}>รีเซ็ตสถิติ…</button>`}
+ </div></div>`;
 }
 
 window.__MLBB={M,CUES,SCENES,frame,VALID,PARTNER,toSay,AUD,hlEvents};
