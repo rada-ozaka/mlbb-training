@@ -1,5 +1,36 @@
 # Changelog — Radalibar · EP.01 Bush Callout System
 
+## V2.0.0 — Official release (2026-12-21)
+
+- Promotes V2.0.0-rc3 to the official release. No gameplay, scoring, storage or asset changes since rc3.
+- Owner decisions: plan-2.0.0 for new H04/H05 challenges, plan-1.0.0 kept for old links and results; S04, S06, S07 retired; RC3 training kept; EP.01 unchanged; Google Fonts and browser TTS narration kept; adaptive difficulty deferred.
+- Labels: hub card "EP.02 · V2.0", site version V2.0.0; removed a development note ("ตั้งแต่ ROUND 04") from the Study page.
+- Release documents (notes, test report, checksums, Thai update and rollback guides) are delivered next to the website ZIP instead of inside it.
+- Earlier candidates: rc1 (18 Dec), rc2 (20 Dec), rc3 (21 Dec) below.
+
+## V2.0.0-rc3 — Audit fixes (2026-12-21, ROUND 08c)
+
+- EP.02 Memory with "unlimited" (count 0) is now a continuous set: items are prepared one at a time until the player taps "จบ"; automatic ladder easy (1–4) → normal (5–8) → hard from item 9. Fixed lengths unchanged. Older answers in unlimited sets keep a small copy of the question (bounded memory); "ทำซ้ำ" stays for the last 30.
+- H04/H05: new challenges and today's daily set use plan-2.0.0 (gen-2.0.0, no retired drills). plan-1.0.0 links and results replay unchanged (read-only). Details: `docs/release/PLAN-2-COMPATIBILITY.md`.
+- `docs/release/ROLLBACK-TH.md`: corrected git commands (restore existing files with `--overlay` vs remove added files with `--no-overlay`, index included); a test runs the documented commands.
+- Hub label "EP.02 · V2.0 RC3". EP.01 unchanged (byte-identical).
+
+## V2.0.0-rc2 — Training UX Simplification (2026-12-20, ROUND 08b)
+
+- EP.02 Training: the 37-mode catalogue becomes a small hub — Quick Start (one tap), Recognition, Time Reflex, Memory, Hard Mode, and secondary screens for Challenges, Mastery and Settings. Details: `docs/release/TRAINING-UX-CHANGELOG.md`, `docs/release/DRILL-MAPPING.md`.
+- After answering, the next-question button sits in a fixed bottom bar (safe-area aware, 150 ms guard); explanations fold.
+- Thin countdown ring with whole seconds for practice timers, H01, H02, warm-up and memory exposure; R06 uses a thin bar.
+- New question generator gen-2.0.0 for Training (K/D/A drawn by stack count, names 50/40/10, dynamic R04 groups, R06 exposure stages). Ranked H01–H03 and H04/H05 keep gen-1.1.0 / plan-1.0.0 unchanged.
+- Retired from Training (history kept): C02 C03 M07 M08 S04 S06 S07. Final exam final-1.1.0; older final bests kept as legacy.
+- Study: Pull Yourself Together (PYT) card. Wording "พร้อมกี่โมง" → "พร้อมเวลาไหน". Development banner removed.
+- EP.01 unchanged (byte-identical). Hub: EP.02 card label "EP.02 · V2.0 RC2".
+
+## V2.0.0-rc1 — Release Candidate: EP.01 + EP.02 (2026-12-18)
+
+- Adds EP.02 Cooldown Reflex (rounds 01–08): 14 lessons, Study, 37 training modes (R/C/M/S + H01–H05), mastery tests, 50-question final, statistics and backups. Details: `RELEASE.md`.
+- ROUND 08: result/VS cards refuse to draw when the QR payload differs from the shown player, score or challenge; VS QR caption "สแกนเพื่อท้าทายเจ้าของการ์ด" with a card-owner label; card layouts keep the QR caption above the footer; every EP.02 control is at least 44 px; the focused field stays visible when an on-screen keyboard opens.
+- EP.01 unchanged (byte-identical to V1.3.1). Hub: EP.02 card label "EP.02 · V2.0 RC".
+
 ## V1.3.1 — Brand Refresh (2026-12-17)
 
 - Added the approved Rada Libar open-book/game-controller logo as transparent PNG, with a symbol-only web icon and a high-contrast favicon.

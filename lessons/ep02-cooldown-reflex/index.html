@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Radalibar — EP.02 Cooldown Reflex</title>
+<meta name="description" content="Radalibar EP.02 Cooldown Reflex: ฝึกจับเวลาคาถาและคอลเวลาพร้อมใช้ให้ทีม (independent fan-made trainer, in development).">
+<meta name="theme-color" content="#0B1218">
+<link rel="icon" type="image/png" href="../../assets/brand/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/ep02.css">
+</head>
+<body>
+<a class="skip" href="#main">ข้ามไปเนื้อหา · Skip to content</a>
+<!-- #root is replaced by the app. What is written here is the loading and failure state. -->
+<div id="root">
+ <div class="boot" role="status" aria-live="polite">
+  <p id="boot-msg">กำลังโหลด EP.02… · Loading</p>
+  <noscript><p>หน้านี้ต้องเปิด JavaScript · This page needs JavaScript.</p></noscript>
+  <p><a href="../../">‹ กลับไปหน้าบทเรียนทั้งหมด</a></p>
+ </div>
+</div>
+<!-- Shared Radalibar footer: keep this block identical on every page. -->
+<footer class="foot">
+ <div class="fb1"><span class="logo sm" aria-hidden="true"><img src="../../assets/brand/rada-libar-icon.png" alt="" /></span><b>Radalibar</b><span>TACTICAL TRAINING CENTER</span><i>Don't just play. Train to compete.</i></div>
+ <div>© 2026 Rada_Ozaka. All rights reserved. · Designed &amp; Developed by Rada_Ozaka · Contact: <a href="mailto:rada.ozaka@gmail.com">rada.ozaka@gmail.com</a></div>
+ <div>Independent fan-made educational project. Not affiliated with or endorsed by Moonton, Mobile Legends: Bang Bang, or MPL. Copyright applies to original project content, code and designs, subject to third-party rights and licenses.</div>
+</footer>
+<script src="../../assets/vendor/react-18.3.1.production.min.js"></script>
+<script src="../../assets/vendor/react-dom-18.3.1.production.min.js"></script>
+<script src="../../assets/vendor/htm-3.1.1.umd.js"></script>
+<script src="js/version.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/router.js"></script>
+<script src="js/data-spells.js"></script>
+<script src="js/clock.js"></script>
+<script src="js/data-catalogue.js"></script>
+<script src="js/data-lessons.js"></script>
+<script src="js/media.js"></script>
+<script src="js/data-names.js"></script>
+<script src="js/questions.js"></script>
+<script src="js/questions-match.js"></script>
+<script src="js/practice.js"></script>
+<script src="js/challenge.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/match.js"></script>
+<script src="js/share.js"></script>
+<script src="js/ui-common.js"></script>
+<script src="js/lesson-player.js"></script>
+<script src="js/study.js"></script>
+<script src="js/training.js"></script>
+<script src="js/match-ui.js"></script>
+<script src="js/stats.js"></script>
+<script src="js/app.js"></script>
+<script>
+// Shown only if the app did not start (a script file missing, blocked or broken).
+(function(){
+ function check(){
+  if(window.RLB_EP02_STARTED) return;
+  var m=document.getElementById('boot-msg');
+  if(!m||m.getAttribute('data-failed')) return;
+  m.setAttribute('data-failed','1');
+  m.textContent='โหลดไม่สำเร็จ ไฟล์ของหน้านี้อาจหายหรือถูกบล็อก ลองโหลดใหม่อีกครั้ง · Could not start this page.';
+  var b=document.createElement('button');b.type='button';b.className='btn';b.textContent='โหลดใหม่ · Reload';
+  b.onclick=function(){location.reload()};m.parentNode.insertBefore(b,m.nextSibling);
+ }
+ window.addEventListener('load',check);
+ // Skip link: move focus to the content without changing the #route in the address.
+ var sk=document.querySelector('.skip');
+ if(sk) sk.addEventListener('click',function(e){var m=document.getElementById('main');if(m){e.preventDefault();m.focus();m.scrollIntoView();}});
+ setTimeout(check,8000);
+})();
+</script>
+</body>
+</html>

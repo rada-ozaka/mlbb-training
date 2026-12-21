@@ -2,13 +2,15 @@
 
 *Don't just play. Train to compete.*
 
-Version **V1.3.1** (branding update; lesson engine V1.3) · Developer: Rada_Ozaka · Contact: rada.ozaka@gmail.com
+Version **V2.0.0** (EP.01 V1.3.1 unchanged + EP.02 Cooldown Reflex) · Developer: Rada_Ozaka · Contact: rada.ozaka@gmail.com
 
 Independent fan-made educational project. Not affiliated with or endorsed by Moonton, Mobile Legends: Bang Bang, or MPL.
 The callout system in these lessons is a custom team system, not an official standard.
 © 2026 Rada_Ozaka. All rights reserved. Copyright applies to original project content, code and designs, subject to third-party rights and licenses (see `THIRD_PARTY_NOTICES.txt`).
 
 Live site (URL unchanged): **https://rada-ozaka.github.io/mlbb-training/**
+
+> **V2.0.0** is the official release. Release notes, test report, checksums and the Thai GitHub Pages update and rollback guides are delivered next to the website ZIP (not inside it).
 
 > **Thai narration is NOT included in V1.3.** `assets/audio/ep01-narration.mp3` must still be recorded and added (see "Adding the Thai narration"). Until then the lesson uses the browser's Thai voice when available, otherwise Thai subtitles only.
 
@@ -17,7 +19,8 @@ Live site (URL unchanged): **https://rada-ozaka.github.io/mlbb-training/**
 ```
 index.html                               Lesson hub (the home page)
 lessons/ep01-bush-callouts/index.html    EP.01 Bush Callout System (V1.3): Video, Study Map, Training, Statistics
-lessons/ep02-flicker-tracking/index.html EP.02 Flicker Tracking (placeholder)
+lessons/ep02-cooldown-reflex/index.html  EP.02 Cooldown Reflex (V2.0.0): Lesson, Study, Training hub (Quick Start, Recognition, Time Reflex, Memory, Hard Mode; Challenges H01–H05 + fun; Mastery), Statistics & Backup (match practice, friend/daily challenges, final exam, sharing with public links and QR result cards)
+lessons/ep02-flicker-tracking/index.html Old EP.02 address: redirects to ep02-cooldown-reflex
 assets/brand/rada-libar-logo.png         Approved transparent full logo
 assets/brand/rada-libar-icon.png         Transparent symbol-only logo
 assets/brand/favicon.png                 Browser tab icon
@@ -31,7 +34,7 @@ docs/ep01-narration-audacity-labels.txt  Same lines as Audacity labels (for plac
 .nojekyll                                Tells GitHub Pages to serve files as they are
 THIRD_PARTY_NOTICES.txt                  Licenses of the bundled libraries
 README.md                                This file
-CHANGELOG.md                             Version history V1.0 → V1.3.1
+CHANGELOG.md                             Version history V1.0 → V2.0.0
 ```
 
 - No build step. These are the final production files.

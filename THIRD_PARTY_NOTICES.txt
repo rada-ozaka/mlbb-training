@@ -8,3 +8,12 @@ lessons/ep01-bush-callouts/index.html:
 
 Fonts (Inter, Noto Sans Thai, Space Grotesk) load from Google Fonts under the
 SIL Open Font License. Without internet access the pages fall back to system fonts.
+
+The same library versions are also shipped as separate files for EP.02
+(lessons/ep02-cooldown-reflex/) in assets/vendor/:
+
+- assets/vendor/react-18.3.1.production.min.js and
+  assets/vendor/react-dom-18.3.1.production.min.js: React 18.3.1, MIT License,
+  full text in assets/vendor/LICENSE-react.txt
+- assets/vendor/htm-3.1.1.umd.js: htm 3.1.1, Apache License 2.0,
+  full text in assets/vendor/LICENSE-htm.txt

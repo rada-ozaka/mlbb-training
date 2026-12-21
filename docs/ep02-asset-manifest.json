@@ -1,0 +1,438 @@
+{
+ "version": "media-1.2.0",
+ "iconScoringEnabled": true,
+ "rows": [
+  {
+   "kind": "spell icon",
+   "key": "flicker",
+   "path": "assets/ep02/icons/flicker.png",
+   "dims": "256×256 PNG, transparent, square",
+   "use": "Study cards, lessons; real-icon scoring (off)",
+   "manifest": true,
+   "onDisk": true
+  },
+  {
+   "kind": "spell icon",
+   "key": "purify",
+   "path": "assets/ep02/icons/purify.png",
+   "dims": "256×256 PNG, transparent, square",
+   "use": "Study cards, lessons; real-icon scoring (off)",
+   "manifest": true,
+   "onDisk": true
+  },
+  {
+   "kind": "spell icon",
+   "key": "retribution",
+   "path": "assets/ep02/icons/retribution.png",
+   "dims": "256×256 PNG, transparent, square",
+   "use": "Study cards, lessons; real-icon scoring (off)",
+   "manifest": true,
+   "onDisk": true
+  },
+  {
+   "kind": "spell icon",
+   "key": "flameshot",
+   "path": "assets/ep02/icons/flameshot.png",
+   "dims": "256×256 PNG, transparent, square",
+   "use": "Study cards, lessons; real-icon scoring (off)",
+   "manifest": true,
+   "onDisk": true
+  },
+  {
+   "kind": "spell icon",
+   "key": "execute",
+   "path": "assets/ep02/icons/execute.png",
+   "dims": "256×256 PNG, transparent, square",
+   "use": "Study cards, lessons; real-icon scoring (off)",
+   "manifest": true,
+   "onDisk": true
+  },
+  {
+   "kind": "spell icon",
+   "key": "sprint",
+   "path": "assets/ep02/icons/sprint.png",
+   "dims": "256×256 PNG, transparent, square",
+   "use": "Study cards, lessons; real-icon scoring (off)",
+   "manifest": true,
+   "onDisk": true
+  },
+  {
+   "kind": "spell icon",
+   "key": "revitalize",
+   "path": "assets/ep02/icons/revitalize.png",
+   "dims": "256×256 PNG, transparent, square",
+   "use": "Study cards, lessons; real-icon scoring (off)",
+   "manifest": true,
+   "onDisk": true
+  },
+  {
+   "kind": "spell icon",
+   "key": "inspire",
+   "path": "assets/ep02/icons/inspire.png",
+   "dims": "256×256 PNG, transparent, square",
+   "use": "Study cards, lessons; real-icon scoring (off)",
+   "manifest": true,
+   "onDisk": true
+  },
+  {
+   "kind": "spell icon",
+   "key": "vengeance",
+   "path": "assets/ep02/icons/vengeance.png",
+   "dims": "256×256 PNG, transparent, square",
+   "use": "Study cards, lessons; real-icon scoring (off)",
+   "manifest": true,
+   "onDisk": true
+  },
+  {
+   "kind": "spell icon",
+   "key": "petrify",
+   "path": "assets/ep02/icons/petrify.png",
+   "dims": "256×256 PNG, transparent, square",
+   "use": "Study cards, lessons; real-icon scoring (off)",
+   "manifest": true,
+   "onDisk": true
+  },
+  {
+   "kind": "spell icon",
+   "key": "aegis",
+   "path": "assets/ep02/icons/aegis.png",
+   "dims": "256×256 PNG, transparent, square",
+   "use": "Study cards, lessons; real-icon scoring (off)",
+   "manifest": true,
+   "onDisk": true
+  },
+  {
+   "kind": "spell icon",
+   "key": "arrival",
+   "path": "assets/ep02/icons/arrival.png",
+   "dims": "256×256 PNG, transparent, square",
+   "use": "Study cards, lessons; real-icon scoring (off)",
+   "manifest": true,
+   "onDisk": true
+  },
+  {
+   "kind": "emblem icon",
+   "key": "pull-yourself-together",
+   "path": "assets/ep02/icons/pull-yourself-together.png",
+   "dims": "256×256 PNG, transparent",
+   "use": "PYT lessons and calculator",
+   "manifest": true,
+   "onDisk": true
+  },
+  {
+   "kind": "narration",
+   "key": "V00",
+   "path": "assets/audio/ep02/ep02-ch00.mp3",
+   "dims": "MP3 mono 44.1 kHz, ≤ chapter length",
+   "use": "Lesson V00",
+   "manifest": false,
+   "onDisk": false
+  },
+  {
+   "kind": "narration",
+   "key": "V01",
+   "path": "assets/audio/ep02/ep02-ch01.mp3",
+   "dims": "MP3 mono 44.1 kHz, ≤ chapter length",
+   "use": "Lesson V01",
+   "manifest": false,
+   "onDisk": false
+  },
+  {
+   "kind": "narration",
+   "key": "V02",
+   "path": "assets/audio/ep02/ep02-ch02.mp3",
+   "dims": "MP3 mono 44.1 kHz, ≤ chapter length",
+   "use": "Lesson V02",
+   "manifest": false,
+   "onDisk": false
+  },
+  {
+   "kind": "narration",
+   "key": "V03",
+   "path": "assets/audio/ep02/ep02-ch03.mp3",
+   "dims": "MP3 mono 44.1 kHz, ≤ chapter length",
+   "use": "Lesson V03",
+   "manifest": false,
+   "onDisk": false
+  },
+  {
+   "kind": "narration",
+   "key": "V04",
+   "path": "assets/audio/ep02/ep02-ch04.mp3",
+   "dims": "MP3 mono 44.1 kHz, ≤ chapter length",
+   "use": "Lesson V04",
+   "manifest": false,
+   "onDisk": false
+  },
+  {
+   "kind": "narration",
+   "key": "V05",
+   "path": "assets/audio/ep02/ep02-ch05.mp3",
+   "dims": "MP3 mono 44.1 kHz, ≤ chapter length",
+   "use": "Lesson V05",
+   "manifest": false,
+   "onDisk": false
+  },
+  {
+   "kind": "narration",
+   "key": "V06",
+   "path": "assets/audio/ep02/ep02-ch06.mp3",
+   "dims": "MP3 mono 44.1 kHz, ≤ chapter length",
+   "use": "Lesson V06",
+   "manifest": false,
+   "onDisk": false
+  },
+  {
+   "kind": "narration",
+   "key": "V06B",
+   "path": "assets/audio/ep02/ep02-ch06b.mp3",
+   "dims": "MP3 mono 44.1 kHz, ≤ chapter length",
+   "use": "Lesson V06B",
+   "manifest": false,
+   "onDisk": false
+  },
+  {
+   "kind": "narration",
+   "key": "V07",
+   "path": "assets/audio/ep02/ep02-ch07.mp3",
+   "dims": "MP3 mono 44.1 kHz, ≤ chapter length",
+   "use": "Lesson V07",
+   "manifest": false,
+   "onDisk": false
+  },
+  {
+   "kind": "narration",
+   "key": "V08A",
+   "path": "assets/audio/ep02/ep02-ch08a.mp3",
+   "dims": "MP3 mono 44.1 kHz, ≤ chapter length",
+   "use": "Lesson V08A",
+   "manifest": false,
+   "onDisk": false
+  },
+  {
+   "kind": "narration",
+   "key": "V08B",
+   "path": "assets/audio/ep02/ep02-ch08b.mp3",
+   "dims": "MP3 mono 44.1 kHz, ≤ chapter length",
+   "use": "Lesson V08B",
+   "manifest": false,
+   "onDisk": false
+  },
+  {
+   "kind": "narration",
+   "key": "V08C",
+   "path": "assets/audio/ep02/ep02-ch08c.mp3",
+   "dims": "MP3 mono 44.1 kHz, ≤ chapter length",
+   "use": "Lesson V08C",
+   "manifest": false,
+   "onDisk": false
+  },
+  {
+   "kind": "narration",
+   "key": "V09",
+   "path": "assets/audio/ep02/ep02-ch09.mp3",
+   "dims": "MP3 mono 44.1 kHz, ≤ chapter length",
+   "use": "Lesson V09",
+   "manifest": false,
+   "onDisk": false
+  },
+  {
+   "kind": "narration",
+   "key": "V10",
+   "path": "assets/audio/ep02/ep02-ch10.mp3",
+   "dims": "MP3 mono 44.1 kHz, ≤ chapter length",
+   "use": "Lesson V10",
+   "manifest": false,
+   "onDisk": false
+  },
+  {
+   "kind": "pronunciation (optional)",
+   "key": "flicker",
+   "path": "assets/audio/ep02/spell-flicker.mp3",
+   "dims": "MP3 mono, ≤ 2 s",
+   "use": "Study card ▶ ฟัง",
+   "manifest": false,
+   "onDisk": false
+  },
+  {
+   "kind": "pronunciation (optional)",
+   "key": "purify",
+   "path": "assets/audio/ep02/spell-purify.mp3",
+   "dims": "MP3 mono, ≤ 2 s",
+   "use": "Study card ▶ ฟัง",
+   "manifest": false,
+   "onDisk": false
+  },
+  {
+   "kind": "pronunciation (optional)",
+   "key": "retribution",
+   "path": "assets/audio/ep02/spell-retribution.mp3",
+   "dims": "MP3 mono, ≤ 2 s",
+   "use": "Study card ▶ ฟัง",
+   "manifest": false,
+   "onDisk": false
+  },
+  {
+   "kind": "pronunciation (optional)",
+   "key": "flameshot",
+   "path": "assets/audio/ep02/spell-flameshot.mp3",
+   "dims": "MP3 mono, ≤ 2 s",
+   "use": "Study card ▶ ฟัง",
+   "manifest": false,
+   "onDisk": false
+  },
+  {
+   "kind": "pronunciation (optional)",
+   "key": "execute",
+   "path": "assets/audio/ep02/spell-execute.mp3",
+   "dims": "MP3 mono, ≤ 2 s",
+   "use": "Study card ▶ ฟัง",
+   "manifest": false,
+   "onDisk": false
+  },
+  {
+   "kind": "pronunciation (optional)",
+   "key": "sprint",
+   "path": "assets/audio/ep02/spell-sprint.mp3",
+   "dims": "MP3 mono, ≤ 2 s",
+   "use": "Study card ▶ ฟัง",
+   "manifest": false,
+   "onDisk": false
+  },
+  {
+   "kind": "pronunciation (optional)",
+   "key": "revitalize",
+   "path": "assets/audio/ep02/spell-revitalize.mp3",
+   "dims": "MP3 mono, ≤ 2 s",
+   "use": "Study card ▶ ฟัง",
+   "manifest": false,
+   "onDisk": false
+  },
+  {
+   "kind": "pronunciation (optional)",
+   "key": "inspire",
+   "path": "assets/audio/ep02/spell-inspire.mp3",
+   "dims": "MP3 mono, ≤ 2 s",
+   "use": "Study card ▶ ฟัง",
+   "manifest": false,
+   "onDisk": false
+  },
+  {
+   "kind": "pronunciation (optional)",
+   "key": "vengeance",
+   "path": "assets/audio/ep02/spell-vengeance.mp3",
+   "dims": "MP3 mono, ≤ 2 s",
+   "use": "Study card ▶ ฟัง",
+   "manifest": false,
+   "onDisk": false
+  },
+  {
+   "kind": "pronunciation (optional)",
+   "key": "petrify",
+   "path": "assets/audio/ep02/spell-petrify.mp3",
+   "dims": "MP3 mono, ≤ 2 s",
+   "use": "Study card ▶ ฟัง",
+   "manifest": false,
+   "onDisk": false
+  },
+  {
+   "kind": "pronunciation (optional)",
+   "key": "aegis",
+   "path": "assets/audio/ep02/spell-aegis.mp3",
+   "dims": "MP3 mono, ≤ 2 s",
+   "use": "Study card ▶ ฟัง",
+   "manifest": false,
+   "onDisk": false
+  },
+  {
+   "kind": "pronunciation (optional)",
+   "key": "arrival",
+   "path": "assets/audio/ep02/spell-arrival.mp3",
+   "dims": "MP3 mono, ≤ 2 s",
+   "use": "Study card ▶ ฟัง",
+   "manifest": false,
+   "onDisk": false
+  },
+  {
+   "kind": "music",
+   "key": "background",
+   "path": "assets/audio/background.mp3",
+   "dims": "MP3 loop 32 s (V1.3.1)",
+   "use": "Lesson background",
+   "manifest": true,
+   "onDisk": true
+  },
+  {
+   "kind": "effect",
+   "key": "tick",
+   "path": "assets/audio/effects/tick.mp3",
+   "dims": "MP3 (V1.3.1)",
+   "use": "Lesson and study feedback",
+   "manifest": true,
+   "onDisk": true
+  },
+  {
+   "kind": "effect",
+   "key": "correct",
+   "path": "assets/audio/effects/correct.mp3",
+   "dims": "MP3 (V1.3.1)",
+   "use": "Lesson and study feedback",
+   "manifest": true,
+   "onDisk": true
+  },
+  {
+   "kind": "effect",
+   "key": "wrong",
+   "path": "assets/audio/effects/wrong.mp3",
+   "dims": "MP3 (V1.3.1)",
+   "use": "Lesson and study feedback",
+   "manifest": true,
+   "onDisk": true
+  },
+  {
+   "kind": "effect",
+   "key": "scene",
+   "path": "assets/audio/effects/scene.mp3",
+   "dims": "MP3 (V1.3.1)",
+   "use": "Lesson and study feedback",
+   "manifest": true,
+   "onDisk": true
+  },
+  {
+   "kind": "effect",
+   "key": "marker",
+   "path": "assets/audio/effects/marker.mp3",
+   "dims": "MP3 (V1.3.1)",
+   "use": "Lesson and study feedback",
+   "manifest": true,
+   "onDisk": true
+  },
+  {
+   "kind": "brand",
+   "key": "favicon.png",
+   "path": "assets/brand/favicon.png",
+   "dims": "V1.3.1 original",
+   "use": "Header, footer, tab icon",
+   "manifest": true,
+   "onDisk": true
+  },
+  {
+   "kind": "brand",
+   "key": "rada-libar-icon.png",
+   "path": "assets/brand/rada-libar-icon.png",
+   "dims": "V1.3.1 original",
+   "use": "Header, footer, tab icon",
+   "manifest": true,
+   "onDisk": true
+  },
+  {
+   "kind": "brand",
+   "key": "rada-libar-logo.png",
+   "path": "assets/brand/rada-libar-logo.png",
+   "dims": "V1.3.1 original",
+   "use": "Header, footer, tab icon",
+   "manifest": true,
+   "onDisk": true
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Radalibar — EP.02 ตรวจสูตรเวลา (Diagnostic)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B1218">
+<link rel="icon" type="image/png" href="../../assets/brand/favicon.png">
+<link rel="stylesheet" href="css/ep02.css">
+<style>
+.diag{max-width:980px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right)) 28px max(16px,env(safe-area-inset-left));flex:1;width:100%}
+.diag h1{font-size:clamp(22px,4vw,30px);margin:6px 0 2px}
+.diag h2{font-size:18px;margin:0 0 8px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--sub)}
+.form input,.form select{min-height:44px;border-radius:10px;border:1px solid var(--ln2);background:#0B141B;color:#fff;padding:6px 10px;font:600 17px/1.3 Inter,'Noto Sans Thai',system-ui,sans-serif}
+.form input[aria-invalid=true]{border-color:var(--bad)}
+.err{color:var(--bad);font-size:13px;min-height:1.2em}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:6px}
+.out div{background:#0B141B;border-radius:12px;padding:10px 12px}
+.out span{display:block;font-size:13px;color:var(--sub)}
+.out b{font:700 clamp(26px,5vw,34px)/1.2 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.out .call b{color:var(--hi)}
+.out .yes b{color:var(--ok)}.out .no b{color:var(--bad)}.out .maybe b{color:var(--streak)}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.steps button{min-width:64px}
+table{border-collapse:collapse;width:100%;font:15px/1.4 Inter,'Noto Sans Thai',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--ln2);padding:6px 8px;text-align:left}
+@media (max-width:480px){#table th,#table td{padding:6px 4px;font-size:14px}}
+th{color:var(--sub);font-weight:600;font-size:13px}
+.tbl{overflow-x:auto}
+td.num,th.num{text-align:right}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid #5B4E2B;color:var(--streak);margin-left:6px}
+.why{color:var(--sub);font-size:14px;margin:8px 0 0}
+</style>
+</head>
+<body>
+<a class="skip" href="#diag-main">ข้ามไปเนื้อหา · Skip to content</a>
+<div class="diag" id="diag-main" tabindex="-1">
+ <p><a href="./#study">‹ กลับไป EP.02 ศึกษาคาถา</a></p>
+ <h1>ตรวจสูตรเวลา <small lang="en" class="muted">Clock diagnostic</small></h1>
+ <p class="muted" id="versions">กำลังโหลด…</p>
+ <div class="panel notice" role="note">หน้านี้ใช้ตรวจสูตรคำนวณเท่านั้น ไม่ใช่โหมดฝึก และไม่บันทึกอะไรลงเครื่อง · <span lang="en">Diagnostic only. Nothing is saved.</span></div>
+
+ <section class="panel" aria-labelledby="h-calc">
+  <h2 id="h-calc">คำนวณจากการกดหนึ่งครั้ง <small lang="en" class="muted">One cast</small></h2>
+  <div class="form">
+   <label>คาถา · Spell<select id="spell"></select></label>
+   <label>เวลาที่กด · Cast time<input id="cast" inputmode="decimal" autocomplete="off" value="05:34" aria-describedby="cast-err"><span class="err" id="cast-err" aria-live="polite"></span></label>
+   <label>ตรา PYT · Emblem<select id="pyt"><option value="off">ไม่มี PYT</option><option value="on">มี PYT</option></select></label>
+   <label>สแต็ก K+A ตอนกด (0–8+)<input id="stacks" type="number" inputmode="numeric" min="0" step="1" value="0" aria-describedby="stacks-err"><span class="err" id="stacks-err" aria-live="polite"></span></label>
+   <label>กฎพิเศษ 06.1 · Special<select id="special"><option value="">ปิด (ค่าเริ่มต้น)</option></select></label>
+   <label>เวลาตอนนี้ · Now<input id="now" inputmode="decimal" autocomplete="off" value="07:19" aria-describedby="now-err"><span class="err" id="now-err" aria-live="polite"></span></label>
+  </div>
+  <div class="steps" role="group" aria-label="เลื่อนเวลาตอนนี้">
+   <button type="button" class="btn ghost" data-step="-1000">−1 s</button>
+   <button type="button" class="btn ghost" data-step="-10">−0.01 s</button>
+   <button type="button" class="btn ghost" data-step="10">+0.01 s</button>
+   <button type="button" class="btn ghost" data-step="1000">+1 s</button>
+  </div>
+  <div class="out" aria-live="polite">
+   <div><span>ระยะคูลดาวน์จริง · Duration</span><b id="o-dur">–</b></div>
+   <div><span>พร้อมจริง · Exact ready</span><b id="o-exact">–</b></div>
+   <div class="call"><span>คอลให้ทีม · Tactical call</span><b id="o-call">–</b></div>
+   <div><span>เหลืออีก · Remaining</span><b id="o-rem">–</b></div>
+   <div id="o-ready-box"><span>พร้อมหรือยัง · Ready now?</span><b id="o-ready">–</b></div>
+  </div>
+  <p class="why" id="o-why"></p>
+  <p class="why" id="o-window"></p>
+ </section>
+
+ <section class="panel" aria-labelledby="h-replay">
+  <h2 id="h-replay">ตัวอย่างลำดับเหตุการณ์ (Snapshot) <small lang="en" class="muted">Worked replay</small></h2>
+  <div class="tbl"><table id="replay"><thead><tr><th>เวลาเกม</th><th>เหตุการณ์</th><th>ผล</th></tr></thead><tbody></tbody></table></div>
+  <p class="why">Snapshot เป็นสมมติฐานที่ Rada ทดสอบเอง: แอสซิสต์ที่ได้หลังกด ไม่เปลี่ยนเวลาของคูลดาวน์ที่กำลังเดิน มีผลกับการกดครั้งถัดไปเท่านั้น</p>
+ </section>
+
+ <section class="panel" aria-labelledby="h-table">
+  <h2 id="h-table">ตารางวินาทีที่ใช้คอล เมื่อมี PYT <small lang="en" class="muted">Tactical seconds, whole-second casts</small></h2>
+  <div class="tbl"><table id="table"></table></div>
+  <p class="why">คำนวณสดจากสูตรเดียวกับด้านบน (ปัดลงหลังบวกเวลาที่กดแล้วเท่านั้น)</p>
+ </section>
+</div>
+<footer class="foot">
+ <div class="fb1"><span class="logo sm" aria-hidden="true"><img src="../../assets/brand/rada-libar-icon.png" alt="" /></span><b>Radalibar</b><span>TACTICAL TRAINING CENTER</span><i>Don't just play. Train to compete.</i></div>
+ <div>© 2026 Rada_Ozaka. All rights reserved. · Designed &amp; Developed by Rada_Ozaka · Contact: <a href="mailto:rada.ozaka@gmail.com">rada.ozaka@gmail.com</a></div>
+ <div>Independent fan-made educational project. Not affiliated with or endorsed by Moonton, Mobile Legends: Bang Bang, or MPL. Copyright applies to original project content, code and designs, subject to third-party rights and licenses.</div>
+</footer>
+<script src="js/version.js"></script>
+<script src="js/data-spells.js"></script>
+<script src="js/clock.js"></script>
+<script src="js/diag.js"></script>
+</body>
+</html>
