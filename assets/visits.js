@@ -5,7 +5,12 @@
   const disable = 'ga-disable-' + id;
   let choice = null, loaded = false;
   try { choice = localStorage.getItem(key); } catch {}
-  const panel = document.createElement('aside');
+  const panel = document.createElement('div');
+  panel.setAttribute('role','region');
+  function showPanel(show) {
+    panel.hidden = !show;
+    panel.style.display = show ? 'block' : 'none';
+  }
   panel.setAttribute('aria-label','การวัดผู้เข้าชม');
   panel.style.cssText = 'background:#122330;color:#e7f3ff;padding:12px 16px;text-align:center;font:14px/1.6 system-ui,sans-serif';
   panel.innerHTML = 'ให้ Radalibar ใช้คุกกี้ Google Analytics เพื่อวัดจำนวนผู้ชมและการใช้งานเว็บไหม? เล่นได้ทั้งสองแบบ <a style="color:#9fdeff" href="https://policies.google.com/privacy?hl=th" target="_blank" rel="noopener noreferrer">ความเป็นส่วนตัวของ Google</a><div style="margin-top:6px"></div>';
@@ -18,13 +23,13 @@
     return b;
   };
   const settings = button('ตั้งค่าคุกกี้', () => {
-    panel.hidden = false;
+    showPanel(true);
     panel.scrollIntoView({block:'start'});
     panel.querySelector('button').focus({preventScroll:true});
   });
   settings.style.cssText += ';display:block;margin:0 auto;background:transparent;border:0;color:#acd0e7;text-decoration:underline';
   const refresh = () => {
-    panel.hidden = choice === 'yes' || choice === 'no';
+    showPanel(choice !== 'yes' && choice !== 'no');
     settings.textContent = 'ตั้งค่าคุกกี้สถิติ' + (panel.hidden ? (choice === 'yes' ? ' · เปิด' : ' · ปิด') : '');
     window[disable] = choice !== 'yes';
     if (choice !== 'yes') {
