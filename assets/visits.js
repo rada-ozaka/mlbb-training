@@ -13,7 +13,7 @@
   }
   panel.setAttribute('aria-label','การวัดผู้เข้าชม');
   panel.style.cssText = 'background:#122330;color:#e7f3ff;padding:12px 16px;text-align:center;font:14px/1.6 system-ui,sans-serif';
-  panel.innerHTML = 'เราใช้ Cloudflare วัดยอดเข้าชมโดยไม่ใช้คุกกี้<br>อนุญาตให้ใช้คุกกี้ Google Analytics เพิ่มเติมไหม? เล่นได้ทั้งสองแบบ <a style="color:#9fdeff" href="https://policies.google.com/privacy?hl=th" target="_blank" rel="noopener noreferrer">ความเป็นส่วนตัวของ Google</a><div style="margin-top:6px"></div>';
+  panel.innerHTML = '<strong>ช่วยเราพัฒนาแบบฝึกให้ดีขึ้นได้ไหม?</strong><br>ถ้าคุณอนุญาต เราจะใช้คุกกี้ Google Analytics เพื่อดูว่าบทไหนมีคนเล่นบ่อย เลือกแบบไหนก็เล่นได้ครบ<br><small>Cloudflare นับยอดเข้าชมโดยไม่ใช้คุกกี้</small> · <a style="color:#9fdeff" href="https://policies.google.com/privacy?hl=th" target="_blank" rel="noopener noreferrer">ความเป็นส่วนตัวของ Google</a><div style="margin-top:6px"></div>';
   const button = (label, action) => {
     const b = document.createElement('button');
     b.type = 'button';
